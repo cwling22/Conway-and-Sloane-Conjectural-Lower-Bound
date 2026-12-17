@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=20mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{teal}{HTML}{006858}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{rulegray}{HTML}{B5CCCF}
+\definecolor{warm}{HTML}{934517}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={cwling22's Proof of the Conway-Sloane Lower Bound for n = 3}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{teal}\fontsize{14}{16}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\file}[1]{{\sffamily\small\color{teal}#1}}
+\newcommand{\divider}{\par\noindent\textcolor{rulegray}{\rule{\linewidth}{0.6pt}}\par}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\small\color{teal} VECTOR QUANTIZATION \quad / \quad LEAN 4 \hfill
+\color{warm} WORK IN PROGRESS}
+\divider
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+cwling22's Proof of the Conway--Sloane\\
+Lower Bound for \(n=3\)\par}
+\vspace{4pt}
+{\large How accurately can a finite set of points represent a uniformly distributed vector in a cube? Conway and Sloane proposed a lower bound in every dimension. This project proves the three-dimensional case in Lean.\par}
+\vspace{6pt}
+\begingroup\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+{\sffamily\bfseries\color{teal} The theorem \hfill \small Verified in Lean 4}
+\[
+ M^{2/3}D_3(M)\ \ge\ G_3\ \ge\
+ \underbrace{\frac{43}{1440}\left(\frac{24(3\arccos(1/3)-\pi)}{\pi}\right)^{2/3}}_{\displaystyle C_3\,\approx\,0.0778749847}.
+\]
+The bound holds for every positive integer \(M\). Output points may lie anywhere in \(\mathbb R^3\). Cells may differ in shape and volume.
+}}\endgroup
+
+\subh{What the constants measure}
+For a source uniform on the unit cube, \(D_3(M)\) is the infimum of mean squared error per coordinate over quantizers with at most \(M\) outputs. The factor \(M^{2/3}\) removes the leading dependence on the output budget. At fixed dimension three,
+\[
+ G_3=\lim_{M\to\infty}M^{2/3}D_3(M)
+ =\inf_{\substack{A\subset\mathbb R^3\\0<|A|<\infty}}
+ \frac{|A|^{2/3}}{3}\int_{[0,1]^3}\min_{a\in A}\|x-a\|^2\,dx .
+\]
+Nearest-point assignment attains the least error for a given codebook. The theorem therefore covers every measurable assignment into that codebook.
+
+\subh{How the proof works}
+Repeating a codebook periodically can only decrease the nearest-point error. The proof then decomposes the resulting Voronoi cells into signed cones. Angle sums connect the cells, faces and edges, giving moment inequalities that yield the exact constant \(C_3\) from equation (4) of Conway and Sloane.
+
+\subh{What remains open in the project}
+\textbf{A stronger bound in dimension three.} In per-vector units the benchmark is \(3C_3\approx 0.2336249541\). A second argument targets \(3G_3>0.23364143\). Lean verifies the Fourier step. The geometric estimate and the radial certificates still require proofs in Lean.
+
+\textbf{Higher dimensions.} The large-dimension implication requires a separate estimate for \(G_n\). The conjecture for every positive dimension remains open here.
+\vfill
+\divider
+{\sffamily\small\bfseries \file{ThreeDimensions.lean} \quad $\cdot$ \quad
+\texttt{ConwaySloane.conjectureThree} \hfill Lean 4.37.0\par}
+{\footnotesize J.\ H.\ Conway and N.\ J.\ A.\ Sloane, \href{https://doi.org/10.1109/TIT.1985.1056993}{A Lower Bound on the Average Error of Vector Quantizers}, IEEE Trans.\ Inform.\ Theory 31 (1985), 106--109. The geometric argument follows Paper 29B, Sections 2, 4 and 5.\par}
+\end{document}

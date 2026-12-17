@@ -1,9 +1,10 @@
-# The Conway–Sloane lower bound for vector quantization
+# cwling22’s Proof of the Conway–Sloane Lower Bound for n = 3
 
-> **Work in progress** · Lean 4.37.0 and Mathlib v4.37.0  
+> **Work in progress** · Lean 4.37.0 and Mathlib v4.37.0
+>
 > The case **$n=3$** is proved in Lean. The conjecture for every positive dimension remains open in this project.
 
-[Three-dimensional proof](ThreeDimensions.lean) · [Proof note](ThreeDimensions.pdf) · [Theorem statements](CheckThree.lean) · [Verification](#verify-the-results)
+[One-page introduction](Introduction.pdf) · [Proof in Lean](ThreeDimensions.lean) · [Proof note](ThreeDimensions.pdf) · [Verification](#verify-the-results)
 
 ## What is the least error a quantizer can achieve?
 
@@ -51,9 +52,19 @@ example (M : ℕ) (hM : 0 < M) : lowerBound 3 ≤ scaledOptimal 3 M :=
 | Question | Status in this project |
 | --- | --- |
 | What are $C_1$ and $C_2$? | Lean evaluates them as $1/12$ and $5\sqrt{3}/108$. The classical optimality results in these dimensions are separate. |
-| Can a different argument prove $3G_3>0.23364143$? | Work in progress. This stronger target is separate from the completed angle-sum proof. |
+| Can a different argument prove $3G_3>0.23364143$? | [Partially formalized](StrictImprovement.md). Two hypotheses remain. |
 | What happens as the dimension grows? | Lean proves the expansion of $C_n/B_n$. The eventual strict bound assumes the expansion of $G_n/B_n$. |
 | Does $G_n\ge C_n$ hold for every $n\ge1$? | Open here. The project makes no claim of optimality for the body-centered cubic lattice. |
+
+### A second proof in progress
+
+The second approach uses the number of nearby competitors to divide retained sites into two classes. It estimates the angular contribution of each class and then applies a weighted Poisson summation inequality. Its proposed strict improvement, in **per-vector** units, is
+
+$
+3G_3 > 0.23364143 > 3C_3.
+$
+
+Lean proves the right-hand inequality. The [left-hand inequality](P285Conclusion.lean) still requires a geometric estimate for periodic configurations and a proof of the radial certificates for the two profiles. The [progress report](StrictImprovement.md) distinguishes the Lean proofs from the separate rational-arithmetic checks.
 
 ### Why the asymptotic comparison is conditional
 
@@ -82,9 +93,10 @@ lake exe cache get
 lake build
 lake env lean CheckThree.lean
 lake env lean Verify.lean
+lake env lean Check285.lean
 lake env lean Replay.lean
 ```
 
-For just the three-dimensional theorem, run `lake build ThreeDimensions` followed by `lake env lean CheckThree.lean`. The [verification records](verification/) show the standard dependencies `propext`, `Classical.choice` and `Quot.sound`. The replay script rechecks the project libraries against the pinned dependencies.
+For just the three-dimensional theorem, run `lake build ThreeDimensions` followed by `lake env lean CheckThree.lean`. The [verification records](verification/) show the standard dependencies `propext`, `Classical.choice` and `Quot.sound`. The replay script rechecks the project libraries against the pinned dependencies. For the supplementary checks, run `python3 -B checks/verify.py` with Python 3.10 or later.
 
 [Detailed module guide and references](GUIDE.md) · [Lean version](lean-toolchain) · [Dependency pins](lake-manifest.json)

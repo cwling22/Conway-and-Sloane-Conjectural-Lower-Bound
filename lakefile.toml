@@ -1,6 +1,6 @@
 name = "conway_sloane"
 version = "1.0.0"
-defaultTargets = ["LargeDimensions", "ThreeDimensions"]
+defaultTargets = ["LargeDimensions", "ThreeDimensions", "P285Conclusion", "P285Thinning", "P285Reward", "P285Rays", "P285Witness"]
 
 [[require]]
 name = "mathlib"
@@ -262,3 +262,111 @@ name = "ThreeComparison"
 [[lean_lib]]
 name = "ThreeDimensions"
 
+
+[[lean_lib]]
+name = "P285Data"
+
+[[lean_lib]]
+name = "P285Benchmark"
+
+[[lean_lib]]
+name = "P285Cubic"
+
+[[lean_lib]]
+name = "P285Gram"
+
+[[lean_lib]]
+name = "P285Packing"
+
+[[lean_lib]]
+name = "P285Occupancy"
+
+[[lean_lib]]
+name = "P285Q"
+
+[[lean_lib]]
+name = "P285PolyTest"
+
+[[lean_lib]]
+name = "P285Polynomial"
+
+[[lean_lib]]
+name = "P285Scalar"
+
+[[lean_lib]]
+name = "P285Regions"
+
+[[lean_lib]]
+name = "P285Knots"
+
+[[lean_lib]]
+name = "P285Poisson"
+
+[[lean_lib]]
+name = "P285Lattice"
+
+[[lean_lib]]
+name = "P285Period"
+
+[[lean_lib]]
+name = "P285Schwartz"
+
+[[lean_lib]]
+name = "P285Pairs"
+
+[[lean_lib]]
+name = "P285Gaussian"
+
+[[lean_lib]]
+name = "P285Transform"
+
+[[lean_lib]]
+name = "P285Fourier"
+
+[[lean_lib]]
+name = "P285Energy"
+
+[[lean_lib]]
+name = "P285Support"
+
+[[lean_lib]]
+name = "P285Window"
+
+[[lean_lib]]
+name = "P285Thinning"
+
+[[lean_lib]]
+name = "P285Interpolation"
+
+[[lean_lib]]
+name = "P285Radial"
+
+[[lean_lib]]
+name = "P285ShortIntegral"
+
+[[lean_lib]]
+name = "P285Lens"
+
+[[lean_lib]]
+name = "P285Reward"
+
+[[lean_lib]]
+name = "P285Densities"
+
+[[lean_lib]]
+name = "P285Symmetry"
+
+[[lean_lib]]
+name = "P285Geometry"
+
+[[lean_lib]]
+name = "P285Conclusion"
+
+[[lean_lib]]
+name = "P285Omission"
+
+[[lean_lib]]
+name = "P285Rays"
+
+[[lean_lib]]
+name = "P285Witness"

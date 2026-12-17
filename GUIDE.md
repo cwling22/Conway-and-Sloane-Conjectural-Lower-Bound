@@ -1,6 +1,6 @@
 # Module guide for the Conway–Sloane lower bound
 
-## Three statements
+## Main statements
 
 | Scope | Lean name | Status |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | All sufficiently large dimensions | `large_dimensions_of_gExpansion` | Proved under the hypothesis `GExpansion` |
 | Dimension 3 | `conjectureThree` | Proved unconditionally for the uniform cube |
 
-The names in the table are in the namespace `ConwaySloane`. In each case `lowerBound n` denotes the right side of equation (4).
+The separate [strict improvement](StrictImprovement.md) remains conditional. The names in the table are in the namespace `ConwaySloane`. In each case `lowerBound n` denotes the right side of equation (4).
 
 ## Dimension three
 
@@ -102,10 +102,11 @@ lake exe cache get
 lake build
 lake env lean CheckThree.lean
 lake env lean Verify.lean
+lake env lean Check285.lean
 lake env lean Replay.lean
 ```
 
-To build just the dimension-three result, run `lake build ThreeDimensions`. After that build, `lake env lean CheckThree.lean` works independently of the large-dimension results. The other two scripts use the full build. `Verify.lean` checks the explicit bound, finite budgets, arbitrary assignments, and the limit with exactly M outputs. `Replay.lean` invokes Lean's `replayFromImports` for every library in `lakefile.toml`, using the pinned dependencies. The `verification/` directory contains the outputs of the three check scripts.
+To build just the dimension-three result, run `lake build ThreeDimensions`. After that build, `lake env lean CheckThree.lean` works independently of the large-dimension results. The other checks use the full build. `Verify.lean` checks the explicit bound, finite budgets, arbitrary assignments, and the limit with exactly M outputs. `Replay.lean` invokes Lean's `replayFromImports` for every library in `lakefile.toml`, using the pinned dependencies. The [verification records](verification/) include the separate audit of assumptions for the second proof in `Check285.lean`.
 
 The audited proofs depend only on `propext`, `Classical.choice` and `Quot.sound`. There are no proof placeholders or added axioms. The package includes source and version pins. Dependencies and compiled files are fetched or built locally.
 
@@ -123,6 +124,7 @@ The audited proofs depend only on `propext`, `Classical.choice` and `Quot.sound`
 
 ## References
 
+* Gersho Project, Paper 28.5, *A strict improvement on the Conway–Sloane quantization bound in dimension three*, 14 December 2026. Sections 2–6 and Appendix A.
 * Gersho Project, Paper 29, Review Edition B, *An angle-sum bound for quantization in three dimensions*, 16 December 2026. Supplied manuscript, Sections 1–2, 4.1–4.3 and 5. The proof note uses the per-coordinate convention for C₃.
 * J. H. Conway and N. J. A. Sloane, [A Lower Bound on the Average Error of Vector Quantizers](https://doi.org/10.1109/TIT.1985.1056993), IEEE Transactions on Information Theory 31 (1985), 106–109. See equations (1), (2), (4), (5) and Section II.
 * O. Ordentlich, [The Voronoi Spherical CDF for Lattices and Linear Codes](https://arxiv.org/pdf/2506.19791v4#page=15), Lemma II.9 and Appendix C. The proof here compares directly with the sphere bound and retains the quadratic term absorbed in the remainder in equation (172).
