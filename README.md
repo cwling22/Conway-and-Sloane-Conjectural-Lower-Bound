@@ -2,9 +2,22 @@
 
 **Work in progress**
 
-This project is our continuing effort to prove the full Conway–Sloane conjecture for every positive integer $n$. For **$n=3$**, we present our first proof by angle sums and two stronger Fourier bounds. Lean 4 verifies all three results for the uniform cube.
+Our continuing goal is to prove the Conway–Sloane conjecture for every positive integer $n$. In dimension three we have a Lean 4 proof by angle sums and stronger estimates from Fourier analysis. The results apply to arbitrary finite codebooks and measurable assignments for the uniform cube.
 
-[**Download the Lean 4 proofs and notes for n = 3**](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-n%20equal%203-Lean4.zip)
+## Download one proof at a time
+
+Each ZIP is a standalone Lean 4 project with its own one-page introduction, source files, build instructions and verification records. The Fourier bounds below are in per-vector units, with $3C_3\approx 0.2336249541$.
+
+| Download for $n=3$ | Unconditional result | Main Lean file |
+| --- | --- | --- |
+| [Paper 29B · Angle sums](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-n%20equal%203-Lean4.zip) | $G_3\ge C_3$ | `ThreeDimensions.lean` |
+| [Paper 28.5 · Degree 21](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-n%20equal%203-Paper28.5-degree21-Lean4.zip) | $3G_3\ge 0.233641430047290206$ | `P285Strict.lean` |
+| [Paper 28 · Original degree 29](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-n%20equal%203-Paper28-degree29-Lean4.zip) | $3G_3\ge 0.2336569288555623$ | `P28Original.lean` |
+| [Paper 28 · Alternative degree 37](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-n%20equal%203-Paper28-degree37-Lean4.zip) | $3G_3\ge 0.233657089483893$ | `P28Ordinary.lean` |
+
+The degree-29 project also proves $3G_3\ge 0.2336570837021$ **assuming** the periodic Kepler packing bound. The degree-37 proof reaches the higher threshold without that hypothesis. Each project includes its own copy of any shared lemmas. You can build any one of them on its own.
+
+**Separate asymptotic work.** [Download the large-dimension project](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/raw/refs/heads/main/Conway-Sloane-large-dimensions-Lean4.zip). Lean verifies the expansion of the conjectured constant relative to the sphere bound. The implication for all sufficiently large $n$ assumes the proposed expansion of $G_n/B_n$.
 
 ## What does the conjecture say?
 
@@ -49,7 +62,7 @@ $$
 
 This proof uses angle sums on the faces of Voronoi cells. It allows arbitrary finite codebooks and measurable assignments. The cells may differ in shape and volume, and the output points need not form a lattice.
 
-## Two Fourier bounds for $n=3$
+## The Fourier results for $n=3$
 
 Lean verifies $G_3\ge 0.077885696494631$ per coordinate. The Fourier approach gives a strict improvement for every $M\ge 1$. We state these results in **per-vector** units, so the benchmark is $3C_3\approx 0.2336249541$.
 
@@ -62,32 +75,19 @@ $$
 
 **Paper 28, Theorem 2.2 and Corollary 2.3.** A sharper geometric estimate handles the case of exactly thirteen neighbors. With a new degree-37 polynomial, this gives the stronger bound displayed above. Lean verifies the numerical conclusion of Theorem 2.2 for cubic periodic configurations and the fixed-rate result of Corollary 2.3 for the uniform cube. Here $q_F=3G_3$ and the paper’s total squared error $D_M$ equals $3D_3(M)$. The proof covers arbitrary measurable assignments to at most $M$ outputs.
 
-The degree-37 proof needs no packing assumption. The archive also includes the original degree-29 calculation from Paper 28. Its final two-distance improvement uses the Kepler packing bound as an explicit hypothesis. The additional stationary-process and general infinite-configuration results of the manuscript remain outside this formalization.
+The original degree-29 calculation and the new degree-37 proof have separate projects and separate checks. The stationary-process and general infinite-configuration assertions in Paper 28 remain outside this formalization.
 
-## How to verify the proofs
+## How to verify a proof
 
-Start with `Introduction.pdf` in the archive. The following files contain the main results.
-
-| Argument | Lean source | Guide |
-| --- | --- | --- |
-| Angle sums | `ThreeDimensions.lean` | `ThreeDimensions.pdf` |
-| Degree-21 Fourier bound | `P285Strict.lean` | `StrictImprovement.md` |
-| Degree-37 Fourier bound | `P28Ordinary.lean` | `FourierBound.md` |
-| Original degree-29 calculation | `P28Original.lean` | `FourierBound.md` |
-
-With [Lean installed via elan](https://leanprover-community.github.io/get_started.html), extract the archive and run these commands from the directory containing `lakefile.toml`.
+Install [Lean via elan](https://leanprover-community.github.io/get_started.html). Extract the chosen ZIP into its own directory and run these commands next to `lakefile.toml`.
 
 ```sh
 lake exe cache get
 LEAN_NUM_THREADS=2 lake build
-lake env lean CheckThree.lean
-lake env lean Check285.lean
-lake env lean Audit285.lean
-lake env lean Check28.lean
-lake env lean Audit28.lean
+lake env lean ReplaySelected.lean
 ```
 
-The checks give the finite-budget and high-rate statements directly in terms of squared distances on the unit cube. The audits inspect the dependencies of the two Fourier proofs. Lean reports only `propext`, `Classical.choice` and `Quot.sound`.
+The project README gives the commands for the mathematical statements and dependency checks. The `verification` directory contains the outputs for comparison. Each dimension-three ZIP includes `Introduction.pdf`.
 
 ## Reference
 
