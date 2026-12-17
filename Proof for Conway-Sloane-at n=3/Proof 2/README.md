@@ -16,15 +16,19 @@ This is **Theorem 1.1** of the manuscript. Here $C_3=0.2336249541074657\ldots$ i
 
 Start at a site and follow a ray until it leaves the Voronoi cell. Which neighboring site cuts the ray off first? As the direction varies, the answer partitions the unit sphere into regions. Their areas and numbers of sides constrain how much the neighbors can reduce the error.
 
-Write $\ell(u)$ for the distance to the boundary in direction $u$ from a site $a$ with cell $V_a$. Polar integration gives two different moments of the same function,
+Let $\ell(u)$ be the distance from the site $a$ to the boundary of its Voronoi cell $V_a$ in direction $u$. Write $du$ for surface area measure on the unit sphere. Polar integration gives the cell volume
 
-```math
-\operatorname{vol}(V_a)=\frac13\int_{S^2}\ell(u)^3\,du,
-\qquad
-\int_{V_a}\lVert x-a\rVert^2\,dx=\frac15\int_{S^2}\ell(u)^5\,du,
-```
+$$
+\mathrm{vol}(V_a) = \frac{1}{3}\int_{S^2} \ell(u)^3\,du.
+$$
 
-where $du$ is ordinary surface area. The proof uses the volume constraint to bound the error by a sum over pairs of sites.
+The same calculation gives the cell’s contribution to the total squared error,
+
+$$
+\int_{V_a} \Vert x-a\Vert^2\,dx = \frac{1}{5}\int_{S^2} \ell(u)^5\,du.
+$$
+
+The proof uses the volume constraint to bound the error by a sum over pairs of sites.
 
 Each retained site receives one of two weights according to its local neighbor count. A radial function with nonnegative Fourier transform bounds the pair interaction from below. Weighted Poisson summation then gives a bound that holds for every period and every number of sites in it.
 
