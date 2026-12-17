@@ -48,7 +48,7 @@ The archive includes the PDF, editable LaTeX, input data, reference transcripts 
 
 ## Lean 4 formalization
 
-The [separate Lean 4 project](Conway-Sloane-n-4-to-15-Lean4.zip) formalizes Theorem 1.1, including the finite-budget inequality, the limit and the quantitative bound in dimension 15. The main declaration is `ConwaySloane.Dim.complete_target` in `CSFullRange.lean`. A [two-page guide](Proof-guide.pdf) and the [recorded axiom audit](AXIOMS.txt) accompany the project.
+The [separate Lean 4 project](Conway-Sloane-n-4-to-15-Lean4.zip) formalizes Theorem 1.1, including the finite-budget inequality, the limit and the quantitative bound in dimension 15. The main declaration is `ConwaySloane.Dim.complete_target` in `CSFullRange.lean`. A [two-page guide to the Lean formalization](lean-formalization-guide.pdf) and the [recorded axiom audit](AXIOMS.txt) accompany the project.
 
 <details>
 <summary>Rebuild the formalization and check the polynomial certificates</summary>
