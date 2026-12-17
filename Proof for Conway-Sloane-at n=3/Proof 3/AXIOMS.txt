@@ -1,0 +1,533 @@
+def ConwaySloane.Quantization3.q3 : ℝ :=
+⨅ M, ConwaySloane.Three.periodicQ M
+def ConwaySloane.Quantization3.DN : ℕ → ℝ :=
+fun N => ⨅ C, ∫ (x : ConwaySloane.Point 3) in ConwaySloane.cube 3, ConwaySloane.error (↑C) x
+def ConwaySloane.Quantization3.Ω : ℝ :=
+3 * Real.arccos (1 / 3) - Real.pi
+def ConwaySloane.Quantization3.C3 : ℝ :=
+43 / 120 * (3 * ConwaySloane.Quantization3.Ω / Real.pi) ^ (2 / 3)
+ConwaySloane.Quantization3.budget_infimum :
+  ConwaySloane.Quantization3.q3 = ⨅ N, ↑↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN ↑N
+'ConwaySloane.Quantization3.budget_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.q3_eq : ConwaySloane.Quantization3.q3 = 3 * ConwaySloane.G 3
+'ConwaySloane.Quantization3.q3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.C3_eq : ConwaySloane.Quantization3.C3 = 3 * ConwaySloane.lowerBound 3
+'ConwaySloane.Quantization3.C3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.spatial_infima :
+  ConwaySloane.Quantization3.q3 = ⨅ M, M.coefficient ∧
+    ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.stationaryCosts ∧
+      ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.deterministicCosts
+'ConwaySloane.Quantization3.spatial_infima' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.benchmark_bounds :
+  0.233624954107 < 3 * ConwaySloane.lowerBound 3 ∧ 3 * ConwaySloane.lowerBound 3 < 0.233624954108
+'ConwaySloane.Third.benchmark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.endpoint_zero_bounds :
+  0.233745504293 < ConwaySloane.Third.endpoint 0 ∧ ConwaySloane.Third.endpoint 0 < 0.233745504294
+'ConwaySloane.Third.endpoint_zero_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.endpoint_one_bounds :
+  0.233748644195 < ConwaySloane.Third.endpoint 1 ∧ ConwaySloane.Third.endpoint 1 < 0.233748644196
+'ConwaySloane.Third.endpoint_one_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.endpoint_zero_eq :
+  ConwaySloane.Third.endpoint 0 =
+    3 * ConwaySloane.lowerBound 3 * (1 + ConwaySloane.Third.δ / ConwaySloane.Third.D) ^ (5 / 3)
+'ConwaySloane.Third.endpoint_zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.endpoint_one_gain : 3 * ConwaySloane.lowerBound 3 + 1205376e-10 < ConwaySloane.Third.endpoint 1
+'ConwaySloane.Third.endpoint_one_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.exists_minimizer {μ L : ℝ} (hμ : 0 < μ) (hL : 20 < L) : ∃ M, ConwaySloane.Third.Minimizer μ L M
+'ConwaySloane.Third.exists_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.approx {μ L : ℝ} (hμ : 0 < μ) (hL : 20 < L) (M : ConwaySloane.Three.UnitMotif)
+  (hb : ConwaySloane.Third.MetricBounds L M) (ε : ℝ) (he : 0 < ε) :
+  ∃ M',
+    ConwaySloane.Third.MetricBounds L M' ∧
+      ConwaySloane.Three.Simplicial M' ∧ ConwaySloane.Third.energy μ L M' < ConwaySloane.Third.energy μ L M + ε
+'ConwaySloane.Third.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.pair_majorant : ConwaySloane.Third.PairMean.PairTest
+'ConwaySloane.Third.pair_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.InsertSite.insertion {μ L : ℝ} (hμ : 0 < μ) (hL : 20 < L) (P : ConwaySloane.Three.UnitMotif)
+  (y : ConwaySloane.Point 3) (hy : 4 ≤ L ^ 2 * ConwaySloane.Three.periodicError P y) :
+  ∃ Q, (ConwaySloane.Third.energy μ L Q - ConwaySloane.Third.energy μ L P) * L ^ 3 ≤ μ - ConwaySloane.Third.Shell.ω
+'ConwaySloane.Third.InsertSite.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.diagram_transfer {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 0 < L)
+  (hs : ConwaySloane.Three.Simplicial M) (C : ConwaySloane.Third.Cycles M) (A : ConwaySloane.Third.Tests M L 1)
+  (B : ConwaySloane.Third.Tests M L 2) :
+  have P := ConwaySloane.Third.diagram hL hs C A B;
+  P.R₁ + P.R₂ + (∑ t, P.vol t * P.residual t) / P.U ≤
+    ConwaySloane.Third.ξ * ConwaySloane.Third.intens M L +
+        ConwaySloane.Third.γ * (L ^ 2 * ConwaySloane.Three.spatialJ M) -
+      ConwaySloane.Third.D
+'ConwaySloane.Third.diagram_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.edge_disk_inputs {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 0 < L)
+  (hm : ConwaySloane.Third.MetricBounds L M) : ConwaySloane.Third.FacetInputs 0 hL (ConwaySloane.Third.edgeTests M hL)
+'ConwaySloane.Third.edge_disk_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.annulus_inputs {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 20 < L)
+  (hs : ConwaySloane.Three.Simplicial M) (hm : ConwaySloane.Third.MetricBounds L M)
+  (H : ConwaySloane.Third.HalesAnnulus) : ConwaySloane.Third.FacetInputs 1 ⋯ (ConwaySloane.Third.edgeTests M ⋯)
+'ConwaySloane.Third.annulus_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.high_check {s y z : ℝ} (hb : 3 / 2 < y) (hu : y ≤ 3) (hs : 0.36 ≤ s) (hsy : 4 / 3 * s ≤ y)
+  (hz : 0 ≤ z) (hu' : z ≤ 1) (he : s * (2 - z) ^ 2 = 3 * y * (1 - z)) :
+  ConwaySloane.Third.HighSigns s y (z ^ 2 * s ^ 2 / 8)
+'ConwaySloane.Third.high_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.lemma_5_1 {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 0 < L)
+  (hm : ConwaySloane.Third.MetricBounds L M) (F : ConwaySloane.Three.VF M 2) :
+  0 ≤ ConwaySloane.Third.triangleDefect (ConwaySloane.Third.edgeTests M hL) (ConwaySloane.Third.triangleTests M hL) F
+'ConwaySloane.Third.lemma_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.EdgeFan.angle_eq {M : ConwaySloane.Three.UnitMotif} {e : ConwaySloane.Three.VF.Rep M 1}
+  {T : ConwaySloane.Three.VF.Rep M 3} {L : ℝ} (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M)
+  (h : ConwaySloane.Third.incident T e) :
+  (ConwaySloane.Third.geometricCycles M).angle T e =
+    2 * MeasureTheory.volume.real (ConwaySloane.Third.EdgeFan.normalSector e T)
+'ConwaySloane.Third.EdgeFan.angle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.shape_data {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 0 < L)
+  (hb : ConwaySloane.Third.MetricBounds L M) (T : ConwaySloane.Three.VF.Rep M 3) :
+  ∃ q, ConwaySloane.Third.ShapeData hL T q
+'ConwaySloane.Third.shape_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.Direct.positive_coefficients {j : ℤ} {y : ℝ} (hj : 0 ≤ j)
+  (ha : ConwaySloane.Third.Subdivision.Direct.Active j (y - 3 / 2)) :
+  (ConwaySloane.Third.Subdivision.Direct.positive j).coefficients y
+'ConwaySloane.Third.Subdivision.Direct.positive_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.Direct.direct_budget {m e W y : ℝ} {grid : Array ℤ} {cost : ℤ}
+  {M H S : ConwaySloane.Third.Subdivision.Segment} {d h : Array ConwaySloane.Third.Subdivision.Segment} (he : 0 ≤ e)
+  (hy : y = 3 * m / 2 + e) (hu : y ≤ 3) (hw : ConwaySloane.Third.Subdivision.shape m e W) (hm : M.Holds m)
+  (hW : S.Holds W) (ho : ConwaySloane.Third.Subdivision.Direct.OffsetValid M d h H S e)
+  (tables :
+    ∀ (j : ℤ),
+      ConwaySloane.Third.Subdivision.Direct.Active j (y - 3 / 2) →
+        (ConwaySloane.Third.Subdivision.Direct.rowAt grid j).coefficients y)
+  (ok : ConwaySloane.Third.Subdivision.IntegerCheck.direct grid M d h H S cost = true) :
+  ↑cost ≤
+    1000000000 * ↑ConwaySloane.Third.Subdivision.Q *
+      ConwaySloane.Third.Subdivision.residual m e W (ConwaySloane.Third.Triangle.p y) (ConwaySloane.Third.Triangle.h y)
+        (ConwaySloane.Third.Triangle.k y)
+'ConwaySloane.Third.Subdivision.Direct.direct_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.terminal_from_tree {M : ConwaySloane.Three.UnitMotif} {L : ℝ} {data : Array ℤ}
+  (ok : ConwaySloane.Third.Subdivision.IntegerCheck.verify data = true) (hL : 0 < L)
+  (hs : ConwaySloane.Three.Simplicial M) (hb : ConwaySloane.Third.MetricBounds L M) (C : ConwaySloane.Third.Cycles M)
+  (h : ConwaySloane.Third.Enclosures data hL hs C) : (ConwaySloane.Third.concrete hL hs C).terminal
+'ConwaySloane.Third.terminal_from_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.extension {s : ℝ} (hs : s = 0 ∨ s = 1) (he : ConwaySloane.Third.EditInputs s)
+  (hr : ConwaySloane.Third.RestrictedInputs s) : ConwaySloane.Third.LargeTori s
+'ConwaySloane.Third.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.proposition_5_5 {s : ℝ} (hs : s = 0 ∨ s = 1) (he : ConwaySloane.Third.EditInputs s)
+  (hr : ConwaySloane.Third.RestrictedInputs s) : ConwaySloane.Third.endpoint s ≤ ConwaySloane.Quantization3.q3
+'ConwaySloane.Third.proposition_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.disk {data : Array ℤ} (he : ConwaySloane.Third.MetricStep 0)
+  (ok : ConwaySloane.Third.Subdivision.IntegerCheck.verify data = true) (hbox : ConwaySloane.Third.BoxStep data) :
+  ConwaySloane.Third.endpoint 0 ≤ ConwaySloane.Quantization3.q3
+'ConwaySloane.Third.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.annulus {data : Array ℤ} (he : ConwaySloane.Third.MetricStep 0)
+  (ok : ConwaySloane.Third.Subdivision.IntegerCheck.verify data = true) (hbox : ConwaySloane.Third.BoxStep data) :
+  ConwaySloane.Third.paperEndpoint 1 ≤ ConwaySloane.Quantization3.q3
+'ConwaySloane.Third.annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.theorem_6_1 {cells : Array ℤ} (he : ConwaySloane.Third.MetricStep 0) (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ≤
+      ConwaySloane.Quantization3.q3 ∧
+    0.233742353538 < ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ∧
+      ConwaySloane.Quantization3.C3 < 0.233742353538 ∧
+        3 * ConwaySloane.Third.price 1 / (2 * ConwaySloane.Third.γ) *
+              (2 * (ConwaySloane.Third.D + ConwaySloane.Third.paperδ - 1 / 340) / (5 * ConwaySloane.Third.price 1)) ^
+                (5 / 3) ≤
+            ConwaySloane.Quantization3.q3 ∧
+          0.233745491716 < ConwaySloane.Third.paperEndpoint 1
+'ConwaySloane.Third.theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.theorem_1_1 {cells : Array ℤ} (he : ConwaySloane.Third.MetricStep 0) (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  (∀ (N : ℕ), 0 < N → ConwaySloane.Quantization3.q3 ≤ ↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN N) ∧
+    Filter.Tendsto (fun m => ↑m ^ (2 / 3) * ConwaySloane.Quantization3.DN m) Filter.atTop
+        (nhds ConwaySloane.Quantization3.q3) ∧
+      0.233745491716 < ConwaySloane.Quantization3.q3 ∧
+        ConwaySloane.Quantization3.C3 < 0.233745491716 ∧
+          ConwaySloane.Quantization3.C3 + 1205376e-10 < ConwaySloane.Quantization3.q3 ∧
+            779151639053e-13 < ConwaySloane.G 3
+'ConwaySloane.Third.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.metric_of_deletion {μ L : ℝ} {P : ConwaySloane.Three.UnitMotif} (hμ : 2.56350 < μ ∧ μ < 2.56699)
+  (hL : 20 < L) (hmin : ConwaySloane.Third.Minimizer μ L P) (h : ConwaySloane.Third.MetricRemainder μ L P) :
+  ConwaySloane.Third.MetricBounds L P
+'ConwaySloane.Third.metric_of_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Motion.displacement_of_deletion {μ L R : ℝ} {P : ConwaySloane.Three.UnitMotif}
+  {x : ConwaySloane.Point 3} (hμ : 0 < μ) (hL : 20 < L) (hmin : ConwaySloane.Third.Minimizer μ L P)
+  (hx : ConwaySloane.Third.Deepest P x) (he : R ^ 2 = L ^ 2 * ConwaySloane.Three.periodicError P x) (hR : √3 ≤ R)
+  (hu : R < 2)
+  (hd :
+    ∀ (i : P.Index),
+      ConwaySloane.Third.Shell.Deletion (ConwaySloane.Third.Shell.scaled μ R)
+        (ConwaySloane.Third.Motion.normalizedVol P (R / L) i)) :
+  ConwaySloane.Third.Shell.DisplacementGeometry μ L R P x
+'ConwaySloane.Third.Motion.displacement_of_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.EdgeFan.angle_formula {M : ConwaySloane.Three.UnitMotif} {e : ConwaySloane.Three.VF.Rep M 1}
+  {T : ConwaySloane.Three.VF.Rep M 3} {L : ℝ} (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M)
+  (h : ConwaySloane.Third.incident T e) {u v : (↑e).Next} (hne : u ≠ v)
+  (hu : ↑u ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) (hv : ↑v ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) :
+  (ConwaySloane.Third.geometricCycles M).angle T e = Real.arccos (inner ℝ ((↑e).unitVec u) ((↑e).unitVec v))
+'ConwaySloane.Third.EdgeFan.angle_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.EdgeFan.sine_ratio {M : ConwaySloane.Three.UnitMotif} {e : ConwaySloane.Three.VF.Rep M 1}
+  {T : ConwaySloane.Three.VF.Rep M 3} {L : ℝ} (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M)
+  (h : ConwaySloane.Third.incident T e) {u v : (↑e).Next} (hne : u ≠ v)
+  (hu : ↑u ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) (hv : ↑v ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) :
+  Real.sin ((ConwaySloane.Third.geometricCycles M).angle T e) / (L ^ 3 * (↑T).vol) =
+    3 / (ConwaySloane.Third.halfLength L e * ConwaySloane.Third.EdgeFan.normalProduct L u v)
+'ConwaySloane.Third.EdgeFan.sine_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.AngleBox.angles_valid :
+  ConwaySloane.Third.Subdivision.AngleBox.TableValid ConwaySloane.Third.Subdivision.IntegerCheck.angles
+'ConwaySloane.Third.Subdivision.AngleBox.angles_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.credit_discount {M : ConwaySloane.Three.UnitMotif}
+  {e : ConwaySloane.Three.VF.Rep M 1} {T : ConwaySloane.Three.VF.Rep M 3} {L m d Z r p q : ℝ} {u v : (↑e).Next}
+  {l s : ConwaySloane.Third.Subdivision.Segment} (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M)
+  (hs : ConwaySloane.Three.Simplicial M) (h : ConwaySloane.Third.incident T e) (hne : u ≠ v)
+  (hu : ↑u ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) (hv : ↑v ∈ (ConwaySloane.Third.EdgeFan.framed e T).B)
+  (C : ConwaySloane.Third.EdgeFan.Coordinates L e u v m d Z r p q) (hl : l.Holds (m + d + r))
+  (hr : s.Holds (3 * (m - d) - r)) (ht : 3 * (m - d) - r ≤ 12) :
+  ↑(ConwaySloane.Third.Subdivision.IntegerCheck.credit l s) ≤
+    ↑ConwaySloane.Third.Subdivision.Q *
+      ConwaySloane.Third.Subdivision.discount (ConwaySloane.Third.concrete ⋯ hs (ConwaySloane.Third.geometricCycles M))
+        T e
+'ConwaySloane.Third.Subdivision.IntegerCheck.credit_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.box_rebate {M : ConwaySloane.Three.UnitMotif}
+  {T : ConwaySloane.Three.VF.Rep M 3} {L : ℝ} {B : ConwaySloane.Third.Subdivision.Box}
+  {q : ConwaySloane.Third.Subdivision.Position} (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M)
+  (hs : ConwaySloane.Three.Simplicial M) (inside : ConwaySloane.Third.Subdivision.Inside B q.coordinates)
+  (E : Fin 3 × Bool ≃ { e // ConwaySloane.Third.incident T e })
+  (hE : ∀ (i : Fin 3 × Bool), ConwaySloane.Third.Subdivision.IntegerCheck.Matches L T q i ↑(E i)) :
+  ↑(ConwaySloane.Third.Subdivision.IntegerCheck.boxCharges B).2 ≤
+    ↑ConwaySloane.Third.Subdivision.Q *
+      ∑ e with ConwaySloane.Third.incident T e,
+        ConwaySloane.Third.Subdivision.discount
+          (ConwaySloane.Third.concrete ⋯ hs (ConwaySloane.Third.geometricCycles M)) T e
+'ConwaySloane.Third.Subdivision.IntegerCheck.box_rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.AngleBox.contribution_sound {M : ConwaySloane.Three.UnitMotif}
+  {e : ConwaySloane.Three.VF.Rep M 1} {T : ConwaySloane.Three.VF.Rep M 3} {L m d z r p q : ℝ} {u v : (↑e).Next}
+  (tab : Array ConwaySloane.Third.Subdivision.IntegerCheck.Sample)
+  (htab : ConwaySloane.Third.Subdivision.AngleBox.TableValid tab) (hL : 20 < L)
+  (hb : ConwaySloane.Third.MetricBounds L M) (h : ConwaySloane.Third.incident T e) (hne : u ≠ v)
+  (hu : ↑u ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) (hv : ↑v ∈ (ConwaySloane.Third.EdgeFan.framed e T).B)
+  (C : ConwaySloane.Third.EdgeFan.Coordinates L e u v m d z r p q) (B : ConwaySloane.Third.Subdivision.AngleBox.Frame)
+  (hm : B.m.Holds m) (hd : B.d.Holds d) (hz : B.diff.Holds z) (hr : B.r.Holds r) (hp : B.p.Holds p) (hq : B.q.Holds q)
+  (hf : 0 < B.floor.lo)
+  (hf' :
+    ↑B.floor.lo ≤
+      ↑ConwaySloane.Third.Subdivision.Q *
+        (ConwaySloane.Third.EdgeFan.axisR m d z r p q ^ 2 - ConwaySloane.Third.EdgeFan.axisO m d z r p q ^ 2)) :
+  ↑ConwaySloane.Third.Subdivision.Q *
+      (ConwaySloane.Third.Subdivision.AngleBox.weight (ConwaySloane.Third.halfLength L e ^ 2) *
+          ConwaySloane.Third.angularPenalty (ConwaySloane.Third.cycleSlope (ConwaySloane.Third.halfLength L e ^ 2))
+            ((ConwaySloane.Third.geometricCycles M).angle T e) /
+        (L ^ 3 * (↑T).vol)) ≤
+    ↑(ConwaySloane.Third.Subdivision.IntegerCheck.contribution tab B.m B.d B.diff B.r B.p B.q B.floor)
+'ConwaySloane.Third.Subdivision.AngleBox.contribution_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Coverage.offset_lower {T : ConwaySloane.Three.Simplex 3}
+  {q : ConwaySloane.Third.Subdivision.Position} (ht : T.r ≤ 3) (hq : ConwaySloane.Third.Coverage.Realizes T q)
+  (hs : ConwaySloane.Third.Coverage.CoordStats T q) :
+  2 * (q.h ^ 2 + q.k ^ 2 + q.l ^ 2) /
+      (4 * (ConwaySloane.Third.Coverage.mean q + √(4 * ConwaySloane.Third.shapeW T.B / 3))) ≤
+    q.e
+'ConwaySloane.Third.Coverage.offset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Coverage.offset_upper {T : ConwaySloane.Three.Simplex 3}
+  {q : ConwaySloane.Third.Subdivision.Position} (hq : ConwaySloane.Third.Coverage.Realizes T q)
+  (hs : ConwaySloane.Third.Coverage.CoordStats T q)
+  (hu : ConwaySloane.Third.Coverage.mean q > √(4 * ConwaySloane.Third.shapeW T.B / 3)) :
+  q.e ≤
+    2 * (q.h ^ 2 + q.k ^ 2 + q.l ^ 2) /
+      (4 * (ConwaySloane.Third.Coverage.mean q - √(4 * ConwaySloane.Third.shapeW T.B / 3)))
+'ConwaySloane.Third.Coverage.offset_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.Allowance.Penalty.estimates {s e W y v h : ℝ}
+  (q : ConwaySloane.Third.Subdivision.Allowance.Penalty.Inputs s e W y v h) :
+  ConwaySloane.Third.Subdivision.Allowance.ShapeEstimates s v h W
+    (ConwaySloane.Third.Subdivision.Allowance.Penalty.old s e W y)
+'ConwaySloane.Third.Subdivision.Allowance.Penalty.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.Cheap.sound {grid : Array ℤ}
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check grid = true) {m e W y : ℝ} {a b : ℤ} (ha : 50 ≤ a) (hu : a ≤ 139)
+  (hb : 0 ≤ b) (hv : b ≤ 60) (hl : ↑a / 100 ≤ m) (hr : m ≤ (↑a + 1) / 100) (hw : ↑b / 20 ≤ W) (he : 0 ≤ e)
+  (hy : y = 3 * m / 2 + e) (hyu : y ≤ 3) :
+  ↑grid[61 * (a - 50).toNat + b.toNat]! / 1000000000 ≤
+    ConwaySloane.Third.Subdivision.residual m e W
+      (ConwaySloane.Third.Triangle.baseP.value y + ConwaySloane.Third.Subdivision.fee y)
+      (ConwaySloane.Third.Triangle.h y) (ConwaySloane.Third.Triangle.baseK.value y)
+'ConwaySloane.Third.Subdivision.Cheap.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.boost_sound {M V A S : ConwaySloane.Third.Subdivision.Segment}
+  {m e W y W₀ H : ℝ} (hm : M.Holds m) (hv : V.Holds W₀) (ha : A.Holds H) (hw : S.Holds W) (hlo : 0 ≤ S.lo) (he : 0 ≤ e)
+  (hy : y = 3 * m / 2 + e) (hW : ConwaySloane.Third.Subdivision.shape m e W) (hd : W = W₀ + 3 * H) (h₀ : 0 ≤ W₀)
+  (hs : m > √(4 * W / 3) → e ≤ H / (4 * (m - √(4 * W / 3)))) :
+  ↑(ConwaySloane.Third.Subdivision.IntegerCheck.boost M V A S) ≤
+    ↑ConwaySloane.Third.Subdivision.Q *
+      (ConwaySloane.Third.Subdivision.amplitude y * ConwaySloane.Third.Subdivision.quadratic m e W)
+'ConwaySloane.Third.Subdivision.IntegerCheck.boost_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.not_rejected {B : ConwaySloane.Third.Subdivision.Box}
+  {q : ConwaySloane.Third.Subdivision.Position} (inside : ConwaySloane.Third.Subdivision.Inside B q.coordinates)
+  (hg : (ConwaySloane.Third.Coverage.shapeMatrix q (6 - 3 * ConwaySloane.Third.Coverage.mean q)).PosSemidef)
+  (data : Array ℤ) (depth : ℕ) :
+  ConwaySloane.Third.Subdivision.IntegerCheck.test data depth B ≠ ConwaySloane.Third.Subdivision.Decision.reject
+'ConwaySloane.Third.Subdivision.IntegerCheck.not_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.test_eq_final {B : ConwaySloane.Third.Subdivision.Box}
+  {q : ConwaySloane.Third.Subdivision.Position} (inside : ConwaySloane.Third.Subdivision.Inside B q.coordinates)
+  (hg : (ConwaySloane.Third.Coverage.shapeMatrix q (6 - 3 * ConwaySloane.Third.Coverage.mean q)).PosSemidef)
+  (data : Array ℤ) (depth : ℕ) :
+  ConwaySloane.Third.Subdivision.IntegerCheck.test data depth B =
+    (ConwaySloane.Third.Subdivision.IntegerCheck.finalCheck data depth (B 0)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxD B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxH B)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxW₀ B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxH₂ B)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxW B)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxCharges B).1
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxCharges B).2
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxBase data B)).1
+'ConwaySloane.Third.Subdivision.IntegerCheck.test_eq_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.Direct.certified_direct_budget {m e W y : ℝ} {cells : Array ℤ} {cost : ℤ}
+  {M H S : ConwaySloane.Third.Subdivision.Segment} {d h : Array ConwaySloane.Third.Subdivision.Segment}
+  (hc : cells.size = 5490) (he : 0 ≤ e) (hy : y = 3 * m / 2 + e) (hl : 0 < y) (hu : y ≤ 3)
+  (hw : ConwaySloane.Third.Subdivision.shape m e W) (hm : M.Holds m) (hW : S.Holds W)
+  (ho : ConwaySloane.Third.Subdivision.Direct.OffsetValid M d h H S e)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.direct (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) M d h
+        H S cost =
+      true) :
+  ↑cost ≤
+    1000000000 * ↑ConwaySloane.Third.Subdivision.Q *
+      ConwaySloane.Third.Subdivision.residual m e W (ConwaySloane.Third.Triangle.p y) (ConwaySloane.Third.Triangle.h y)
+        (ConwaySloane.Third.Triangle.k y)
+'ConwaySloane.Third.Subdivision.Direct.certified_direct_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ConwaySloane.Third.Subdivision.Direct.budget_on_box {B : ConwaySloane.Third.Subdivision.Box}
+  {q : ConwaySloane.Third.Subdivision.Position}
+  {f : ℕ → ConwaySloane.Third.Subdivision.Box → ConwaySloane.Third.Subdivision.Decision} {n : ℕ}
+  {T : ConwaySloane.Three.Simplex 3} {cells : Array ℤ} {cost : ℤ} (hc : cells.size = 5490)
+  (r : ConwaySloane.Third.Subdivision.Reached f n B) (inside : ConwaySloane.Third.Subdivision.Inside B q.coordinates)
+  (hs : ConwaySloane.Third.Coverage.CoordStats T q) (hd : (ConwaySloane.Third.Coverage.shapeMatrix q (2 * q.e)).det = 0)
+  (hb : ConwaySloane.Third.Subdivision.Direct.SpectralBounds T q)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.direct (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) (B 0)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxD B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxH B)
+        (ConwaySloane.Third.Subdivision.IntegerCheck.boxH₂ B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxW B)
+        cost =
+      true) :
+  ↑cost ≤
+    1000000000 * ↑ConwaySloane.Third.Subdivision.Q *
+      ConwaySloane.Third.Subdivision.residual (ConwaySloane.Three.faceS T.B) (ConwaySloane.Three.faceE T.B T.o)
+        (ConwaySloane.Third.shapeW T.B) (ConwaySloane.Third.Triangle.p T.r) (ConwaySloane.Third.Triangle.h T.r)
+        (ConwaySloane.Third.Triangle.k T.r)
+'ConwaySloane.Third.Subdivision.Direct.budget_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.IntegerCheck.final_budget {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  {m e W y : ℝ} (he : 0 ≤ e) (hy : y = 3 * m / 2 + e) (hy₀ : 0 < y) (hyu : y ≤ 3)
+  (hw : ConwaySloane.Third.Subdivision.shape m e W) {M V H S : ConwaySloane.Third.Subdivision.Segment}
+  {d h : Array ConwaySloane.Third.Subdivision.Segment}
+  (ha : ConwaySloane.Third.Subdivision.IntegerCheck.PayInputs m e W y M V H S d h) {depth : ℕ} {u r : ℤ}
+  {b : ConwaySloane.Third.Subdivision.Bounds}
+  (hp :
+    (ConwaySloane.Third.Subdivision.IntegerCheck.finalCheck (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells)
+          depth M d h V H S u r
+          (ConwaySloane.Third.Subdivision.IntegerCheck.allowance
+            (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) M V H S)).1 =
+      ConwaySloane.Third.Subdivision.Decision.paid b) :
+  ↑b.budget ≤ 1000000000 * ↑ConwaySloane.Third.Subdivision.Q * ConwaySloane.Third.Subdivision.IntegerCheck.pay m e W y
+'ConwaySloane.Third.Subdivision.IntegerCheck.final_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.scalar_pay {B : ConwaySloane.Third.Subdivision.Box} {q : ConwaySloane.Third.Subdivision.Position}
+  {f : ℕ → ConwaySloane.Third.Subdivision.Box → ConwaySloane.Third.Subdivision.Decision} {n : ℕ}
+  {T : ConwaySloane.Three.Simplex 3} (r : ConwaySloane.Third.Subdivision.Reached f n B)
+  (inside : ConwaySloane.Third.Subdivision.Inside B q.coordinates) (hq : ConwaySloane.Third.Coverage.Realizes T q)
+  (hs : ConwaySloane.Third.Coverage.CoordStats T q)
+  (hd : (ConwaySloane.Third.Coverage.shapeMatrix q (2 * q.e)).det = 0) :
+  ConwaySloane.Third.Subdivision.IntegerCheck.PayInputs (ConwaySloane.Three.faceS T.B)
+    (ConwaySloane.Three.faceE T.B T.o) (ConwaySloane.Third.shapeW T.B) T.r (B 0)
+    (ConwaySloane.Third.Subdivision.IntegerCheck.boxW₀ B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxH₂ B)
+    (ConwaySloane.Third.Subdivision.IntegerCheck.boxW B) (ConwaySloane.Third.Subdivision.IntegerCheck.boxD B)
+    (ConwaySloane.Third.Subdivision.IntegerCheck.boxH B)
+'ConwaySloane.Third.scalar_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.boxes_from_angles {M : ConwaySloane.Three.UnitMotif} {L : ℝ} {cells : Array ℤ}
+  (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (hang : ConwaySloane.Third.AngularStep (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells)) (hL : 20 < L)
+  (hs : ConwaySloane.Three.Simplicial M) (hm : ConwaySloane.Third.MetricBounds L M) :
+  ConwaySloane.Third.Enclosures (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) ⋯ hs
+    (ConwaySloane.Third.geometricCycles M)
+'ConwaySloane.Third.boxes_from_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.box_step {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true) :
+  ConwaySloane.Third.BoxStep (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells)
+'ConwaySloane.Third.box_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.theorem_6_1_disk {cells : Array ℤ} (he : ConwaySloane.Third.MetricStep 0) (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ≤
+      ConwaySloane.Quantization3.q3 ∧
+    0.233742353538 < ConwaySloane.Quantization3.q3 ∧ ConwaySloane.Quantization3.C3 < 0.233742353538
+'ConwaySloane.Third.theorem_6_1_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.EdgeFan.incident_edges_strong {M : ConwaySloane.Three.UnitMotif} {L : ℝ} (hL : 20 < L)
+  (hb : ConwaySloane.Third.MetricBounds L M) (T : ConwaySloane.Three.VF.Rep M 3)
+  {q : ConwaySloane.Third.Subdivision.Position} (hreal : ConwaySloane.Third.Coverage.Realizes ((↑T).simplex ⋯) q) :
+  ∃ f,
+    ∀ (i : Fin 3 × Bool),
+      ∃ u v,
+        u ≠ v ∧
+          ↑u ∈ (ConwaySloane.Third.EdgeFan.framed (↑(f i)) T).B ∧
+            ↑v ∈ (ConwaySloane.Third.EdgeFan.framed (↑(f i)) T).B ∧
+              have Z :=
+                ConwaySloane.Third.Subdivision.IntegerCheck.pairMean q (i.1 + 1) -
+                  ConwaySloane.Third.Subdivision.IntegerCheck.pairMean q (i.1 + 2);
+              have p := ConwaySloane.Third.Subdivision.IntegerCheck.pairHalf q (i.1 + 1);
+              have s :=
+                if i.2 = true then ConwaySloane.Third.Subdivision.IntegerCheck.pairHalf q (i.1 + 2)
+                else -ConwaySloane.Third.Subdivision.IntegerCheck.pairHalf q (i.1 + 2);
+              ConwaySloane.Third.EdgeFan.Coordinates L (↑(f i)) u v (ConwaySloane.Third.Coverage.mean q)
+                  (ConwaySloane.Third.Subdivision.IntegerCheck.signedD q i) Z
+                  (ConwaySloane.Third.Subdivision.IntegerCheck.signedH q i) p s ∨
+                ConwaySloane.Third.EdgeFan.Coordinates L (↑(f i)) u v (ConwaySloane.Third.Coverage.mean q)
+                  (ConwaySloane.Third.Subdivision.IntegerCheck.signedD q i) Z
+                  (ConwaySloane.Third.Subdivision.IntegerCheck.signedH q i) (-p) (-s)
+'ConwaySloane.Third.EdgeFan.incident_edges_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Subdivision.AngleBox.contribution_certified {M : ConwaySloane.Three.UnitMotif}
+  {e : ConwaySloane.Three.VF.Rep M 1} {T : ConwaySloane.Three.VF.Rep M 3} {L m d z r p q : ℝ} {u v : (↑e).Next}
+  (hL : 20 < L) (hb : ConwaySloane.Third.MetricBounds L M) (h : ConwaySloane.Third.incident T e) (hne : u ≠ v)
+  (hu : ↑u ∈ (ConwaySloane.Third.EdgeFan.framed e T).B) (hv : ↑v ∈ (ConwaySloane.Third.EdgeFan.framed e T).B)
+  (C :
+    ConwaySloane.Third.EdgeFan.Coordinates L e u v m d z r p q ∨
+      ConwaySloane.Third.EdgeFan.Coordinates L e u v m d z r (-p) (-q))
+  (B : ConwaySloane.Third.Subdivision.AngleBox.Frame) (hm : B.m.Holds m) (hd : B.d.Holds d) (hz : B.diff.Holds z)
+  (hr : B.r.Holds r) (hp : B.p.Holds p) (hq : B.q.Holds q) {s t : ConwaySloane.Third.Subdivision.Segment}
+  (hs : ConwaySloane.Third.Subdivision.IntegerCheck.Lower s (((2 * m - d + z) / 2) ^ 2 - p ^ 2))
+  (ht : ConwaySloane.Third.Subdivision.IntegerCheck.Lower t (((2 * m - d - z) / 2) ^ 2 - q ^ 2))
+  (hf : B.floor = ConwaySloane.Third.Subdivision.IntegerCheck.denominatorFloor s t) :
+  ↑ConwaySloane.Third.Subdivision.Q *
+      (ConwaySloane.Third.Subdivision.AngleBox.weight (ConwaySloane.Third.halfLength L e ^ 2) *
+          ConwaySloane.Third.angularPenalty (ConwaySloane.Third.cycleSlope (ConwaySloane.Third.halfLength L e ^ 2))
+            ((ConwaySloane.Third.geometricCycles M).angle T e) /
+        (L ^ 3 * (↑T).vol)) ≤
+    ↑(ConwaySloane.Third.Subdivision.IntegerCheck.contribution ConwaySloane.Third.Subdivision.IntegerCheck.angles B.m
+        B.d B.diff B.r B.p B.q B.floor)
+'ConwaySloane.Third.Subdivision.AngleBox.contribution_certified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ConwaySloane.Third.angular_step (data : Array ℤ) : ConwaySloane.Third.AngularStep data
+'ConwaySloane.Third.angular_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Shell.profile_bound {m n D : ℝ} (hn : 0 < n) (hd : 0 < D)
+  (h : ConwaySloane.Third.Shell.Profile m n D) : m * D ≤ 3 * n ^ 2
+'ConwaySloane.Third.Shell.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Shell.deletion_of_profile {m n : ℝ} {N : ℕ} (S h : Fin N → ℝ) (hn : 0 < n)
+  (hs : ∀ (i : Fin N), 0 ≤ S i) (hh : ∀ (i : Fin N), 0 < h i) (hc : ∑ i, S i * h i = 3 * n)
+  (hi : 27 * n ^ 2 ≤ (∑ i, S i) ^ 3) (hp : ConwaySloane.Third.Shell.Profile m n (∑ i, S i / h i)) :
+  ConwaySloane.Third.Shell.Deletion m n
+'ConwaySloane.Third.Shell.deletion_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.BM.blocks_bound {A B : Set ConwaySloane.Third.BM.V} (a : ConwaySloane.Third.BM.Blocks A)
+  (b : ConwaySloane.Third.BM.Blocks B) : ConwaySloane.Third.BM.Bound A B
+'ConwaySloane.Third.BM.blocks_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.brunn_minkowski : ConwaySloane.Third.BrunnMinkowski
+'ConwaySloane.Third.brunn_minkowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Erase.deletion {P : ConwaySloane.Three.UnitMotif} {μ L R : ℝ} {x : ConwaySloane.Point 3}
+  (hL : 20 < L) (hm : ConwaySloane.Third.Minimizer μ L P) (hbm : ConwaySloane.Third.BrunnMinkowski)
+  (hx : ConwaySloane.Third.Deepest P x) (he : R ^ 2 = L ^ 2 * ConwaySloane.Three.periodicError P x) (hR : √3 ≤ R)
+  (hu : R < 2) (i : P.Index) :
+  ConwaySloane.Third.Shell.Deletion (ConwaySloane.Third.Shell.scaled μ R)
+    (ConwaySloane.Third.Motion.normalizedVol P (R / L) i)
+'ConwaySloane.Third.Erase.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.PairMean.no_optimal_pair {μ a : ℝ} (hμ : 2.56350 < μ) (C : ConwaySloane.Third.PairMean.PairChart a)
+  (h : ConwaySloane.Third.PairMean.PairChart.Optimal μ C) : False
+'ConwaySloane.Third.PairMean.no_optimal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.PairMean.separated {P : ConwaySloane.Three.UnitMotif} {μ L : ℝ} (hμ : 2.56350 < μ) (hL : 20 < L)
+  (hmin : ConwaySloane.Third.Minimizer μ L P)
+  (hcover : ∀ (x : ConwaySloane.Point 3), L ^ 2 * ConwaySloane.Three.periodicError P x < 3) (p q : P.Index)
+  (hne : p ≠ q) : 1.2 ^ 2 < L ^ 2 * ConwaySloane.sqDist (P.site p) (P.site q)
+'ConwaySloane.Third.PairMean.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.minimizer_edits {μ L : ℝ} {M : ConwaySloane.Three.UnitMotif} (hμ : 2.56350 < μ) (hL : 20 < L)
+  (hm : ConwaySloane.Third.Minimizer μ L M) : ConwaySloane.Third.MetricRemainder μ L M
+'ConwaySloane.Third.minimizer_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.metric_step {s : ℝ} (hs : s = 0 ∨ s = 1) : ConwaySloane.Third.MetricStep s
+'ConwaySloane.Third.metric_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.proposition_4_1 {μ L : ℝ} (hμ : 2.56350 < μ ∧ μ < 2.56699) (hL : 20 < L) :
+  (∃ M, ConwaySloane.Third.Minimizer μ L M) ∧
+    ∀ (M : ConwaySloane.Three.UnitMotif), ConwaySloane.Third.Minimizer μ L M → ConwaySloane.Third.MetricBounds L M
+'ConwaySloane.Third.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.disk_of_checks {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ≤
+      ConwaySloane.Quantization3.q3 ∧
+    0.233742353538 < ConwaySloane.Quantization3.q3 ∧ ConwaySloane.Quantization3.C3 < 0.233742353538
+'ConwaySloane.Third.disk_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.annulus_of_checks {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  (∀ (N : ℕ), 0 < N → ConwaySloane.Quantization3.q3 ≤ ↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN N) ∧
+    Filter.Tendsto (fun m => ↑m ^ (2 / 3) * ConwaySloane.Quantization3.DN m) Filter.atTop
+        (nhds ConwaySloane.Quantization3.q3) ∧
+      0.233745491716 < ConwaySloane.Quantization3.q3 ∧
+        ConwaySloane.Quantization3.C3 < 0.233745491716 ∧
+          ConwaySloane.Quantization3.C3 + 1205376e-10 < ConwaySloane.Quantization3.q3 ∧
+            779151639053e-13 < ConwaySloane.G 3
+'ConwaySloane.Third.annulus_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.conway_sloane_of_checks {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.lowerBound 3 < ConwaySloane.G 3
+'ConwaySloane.Third.conway_sloane_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.disk_conclusions {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Third.Conclusions 0.233742353538
+'ConwaySloane.Third.disk_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.annulus_conclusions {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Third.Conclusions 0.233745491716
+'ConwaySloane.Third.annulus_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.Conclusions.measurable_assignment {a : ℝ} (self : ConwaySloane.Third.Conclusions a) {N : ℕ}
+  (C : ConwaySloane.Codebook 3) :
+  C.sites.card ≤ N →
+    ∀ (Q : ConwaySloane.Point 3 → ConwaySloane.Point 3),
+      Measurable Q →
+        (∀ᵐ (x : ConwaySloane.Point 3) ∂MeasureTheory.volume.restrict (ConwaySloane.cube 3), Q x ∈ C.sites) →
+          a < ↑N ^ (2 / 3) * ∫ (x : ConwaySloane.Point 3) in ConwaySloane.cube 3, ConwaySloane.sqDist x (Q x)
+'ConwaySloane.Third.Conclusions.measurable_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.paper_endpoints_of_checks {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ≤
+      ConwaySloane.Quantization3.q3 ∧
+    0.233742353538 < ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.paperδ / ConwaySloane.Third.D) ^ (5 / 3) ∧
+      ConwaySloane.Quantization3.C3 < 0.233742353538 ∧
+        3 * ConwaySloane.Third.price 1 / (2 * ConwaySloane.Third.γ) *
+              (2 * (ConwaySloane.Third.D + ConwaySloane.Third.paperδ - 1 / 340) / (5 * ConwaySloane.Third.price 1)) ^
+                (5 / 3) ≤
+            ConwaySloane.Quantization3.q3 ∧
+          0.233745491716 < ConwaySloane.Third.paperEndpoint 1
+'ConwaySloane.Third.paper_endpoints_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.strengthened_disk_of_checks {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Quantization3.C3 * (1 + ConwaySloane.Third.δ / ConwaySloane.Third.D) ^ (5 / 3) ≤
+      ConwaySloane.Quantization3.q3 ∧
+    0.233745504293 < ConwaySloane.Quantization3.q3 ∧ ConwaySloane.Quantization3.C3 < 0.233745504293
+'ConwaySloane.Third.strengthened_disk_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.strengthened_disk_conclusions {cells : Array ℤ} (hc : cells.size = 5490)
+  (ht : ConwaySloane.Third.Subdivision.Cheap.check (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) = true)
+  (ok :
+    ConwaySloane.Third.Subdivision.IntegerCheck.verify (ConwaySloane.Third.Subdivision.Direct.certifiedGrid cells) =
+      true) :
+  ConwaySloane.Third.Conclusions 0.233745504293
+'ConwaySloane.Third.strengthened_disk_conclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Third.paperEndpoints_lt_disk :
+  ConwaySloane.Third.paperEndpoint 0 < ConwaySloane.Third.paperEndpoint 1 ∧
+    ConwaySloane.Third.paperEndpoint 1 < ConwaySloane.Third.endpoint 0
+'ConwaySloane.Third.paperEndpoints_lt_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 6259 local declarations, including 4267 theorem declarations (including generated ones), across 276 modules with declarations.
+Only propext, Classical.choice and Quot.sound are permitted. No other axioms were found.
