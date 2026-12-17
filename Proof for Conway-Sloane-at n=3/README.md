@@ -1,6 +1,6 @@
 # Three proofs of the Conway–Sloane bound in dimension three
 
-**Chih Wei Ling** · [Read the analytical proof (PDF, 15 pages)](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf)
+**Chih Wei Ling** · [Read the analytical proof (PDF, 15 pages)](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf) · [Read the Fourier proof (PDF, 24 pages)](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf)
 
 We prove that the optimal fixed-rate quantization coefficient in three dimensions is **strictly greater than the regular-tetrahedron value proposed by Conway and Sloane**. The gap holds for arbitrarily large codebooks, with no restriction on the shapes or volumes of the cells.
 

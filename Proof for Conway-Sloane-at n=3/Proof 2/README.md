@@ -1,6 +1,8 @@
 # Weighted Fourier bounds for three-dimensional vector quantization
 
-**Chih Wei Ling** · [Compare the three proofs](../README.md)
+**Chih Wei Ling** · Working draft of 17 December 2026
+
+[Read the manuscript (PDF, 24 pages)](ConwaySloaneLB_n%3D3_2ndproof.pdf) · [Compare the three proofs](../README.md)
 
 We prove that the optimal fixed-rate quantization coefficient in three dimensions satisfies
 
@@ -37,12 +39,40 @@ Each retained site receives one of two weights according to its local neighbor c
 
 The first step already proves the strict Conway–Sloane comparison. The last step recovers part of the loss at short distances. It counts close pairs at two thresholds together, using the fact that isolated pairs can be moved apart in one of two copies of the configuration. Section 8 transfers the resulting estimate to finite codebooks and the limiting coefficient.
 
-## Verification and formalization
+## Reproduce the calculations
 
-The manuscript’s computer-assisted proof uses exact arithmetic to check the angular estimates, radial inequalities and Fourier signs. The geometry explaining why those inequalities suffice is developed in the manuscript.
+[Download the Python verification programs and data](Conway-Sloane-n-3-Second-Verification.zip?raw=true)
 
-A separate Lean 4 argument for the uniform cube uses a degree-37 polynomial and gives $q_3\ge0.233657089483893$. It bypasses the packing step in Section 7. The table above follows the written proof.
+The computational supplement on page 19 explains which inequalities the programs check. Extract the ZIP into its own directory and run the commands below from the directory containing `verify.py`. Use Python 3.10 or later with assertions enabled.
 
-*The edited manuscript will be added to this folder.*
+The short calculation checks Sections 2–5 using only the Python standard library. It already gives $q_3>0.23364143$.
+
+```sh
+python3 -B verify.py --short
+```
+
+The full calculation includes the short one, both refinements in Section 6 and the two-distance improvement in Section 7. It uses SymPy for an additional polynomial check.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 -B verify.py
+```
+
+The final line of a successful run reads `PASS all Fourier thresholds and remaining arithmetic for the paired increment.` The driver regenerates the intermediate data in temporary directories. The geometric reduction, the application of the Kepler theorem and the passage to finite codebooks are explained in the manuscript. Both Python commands run independently of Lean.
+
+## Lean 4 formalization
+
+[Lean 4 project](Conway-Sloane-n-3-Second-Lean4.zip?raw=true) · [Theorem statements and axiom audit](AXIOMS.txt)
+
+In `Second.lean`, `ConwaySloane.Second.theorem_1_1` gives the manuscript’s main inequality for every positive budget and identifies the limit with $q_3$. The project includes two ways to reach the numerical bound.
+
+- **Section 7.** The degree-29 argument uses the Kepler packing theorem cited in the manuscript. The formal statement `degree29_paired` takes the required periodic packing bound as the explicit hypothesis `Paper28.CubicKepler`.
+- **Alternative in the abstract.** The degree-37 argument gives $q_3\ge 0.233657089483893$ without a packing hypothesis. This is the route used for `theorem_1_1`. The stronger statement `theorem_1_1_full` also gives the per-coordinate improvement and the spatial formulations related to Corollary 8.1.
+
+The verification ZIP above repackages the original Python programs and numerical data with installation instructions and file checksums. Its ZIP checksum differs from the original supplement checksum recorded in the Lean project. To compare the three sets of polynomial coefficients, profile data and parameters, run the following command from the extracted Lean project, supplying the directory containing `verify.py`.
+
+```sh
+python3 CompareInputs.py /path/to/extracted/verification
+```
 
 [Proof 1 · Local geometry](../Proof%201/README.md) · [Proof 3 · Facets and angles](../Proof%203/README.md)
