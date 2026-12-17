@@ -1,63 +1,77 @@
-# The Conway–Sloane lower bound in dimension three
+# A local proof of the Conway–Sloane bound in three dimensions
 
-**Proof 1 · analytic local obstruction · Lean 4**
+**Chih Wei Ling** · Working draft of 17 December 2026
 
-[Download the standalone Lean 4 project](Conway-Sloane-n-3-First-Lean4.zip?raw=true) · [Read the axiom audit](AXIOMS.txt)
+[**Read the manuscript (PDF, 15 pages)**](ConwaySloaneLB_n%3D3_1stproof.pdf) · [Compare the three proofs](../README.md)
 
-ZIP SHA-256 `ab528be21c70fd8d179f14d0e0c0baae0a0d52dcd8ceb2b277c5d3f0a2708524`
+We prove that the optimal three-dimensional quantization coefficient exceeds the Conway–Sloane bound by more than $10^{-100}$. **The proof is analytical throughout.** The manuscript derives the explicit constant without a numerical verification program or an external certificate.
 
-This project proves Theorem 1.1 of Chih Wei Ling’s *A local proof of the Conway–Sloane bound in three dimensions*, working draft of 17 December 2026. The main statement has no unproved hypotheses. The proof uses no external numerical certificate.
+## Theorem 1.1
 
-For a uniform source on the unit cube, let $D_N$ be the infimum of total squared error over nonempty codebooks of at most $N$ reproduction points anywhere in $\mathbb R^3$. For every integer $N\geq 1$ the project proves
+For a uniform point in the unit cube, let $D_N$ be the infimum of the total mean squared error over codebooks of at most $N$ reproduction points in $\mathbb R^3$. For every integer $N\ge 1$,
 
 $$
-N^{2/3}D_N\ \geq\ \lim_{m\to\infty}m^{2/3}D_m
-= q_3 = \inf_{m\ge1} m^{2/3}D_m
+N^{2/3}D_N \ \ge\ \lim_{m\to\infty}m^{2/3}D_m
+= q_3 = \inf_{m\ge 1} m^{2/3}D_m
 > C_3+10^{-100}.
 $$
 
-Here $\Omega=3\arccos(1/3)-\pi$ and $C_3=\tfrac{43}{120}(3\Omega/\pi)^{2/3}$. The benchmark is equation (4) of J. H. Conway and N. J. A. Sloane, *A lower bound on the average error of vector quantizers*, in total squared-error units. In the earlier projects’ per-coordinate normalization, $q_3=3G_3$ and Lean proves $G_3>C_3/3+10^{-100}/3$. The theorem allows arbitrary cell shapes and unequal volumes.
+Here $\Omega=3\arccos(1/3)-\pi$ and $C_3=\tfrac{43}{120}(3\Omega/\pi)^{2/3}$. These are total-error units. The per-coordinate bound is $G_3>C_3/3+10^{-100}/3$.
 
-## Where to start
+## Why one polygon suffices
 
-All names below have the prefix `ConwaySloane.`. The shortest route through the project is to open `First.lean`, then `FirstMain.lean`.
+Suppose balls of radius $\sqrt{3/2}$ cover a region and every pair of sites sharing a Voronoi facet there is exactly two units apart. In the interior, a facet would have to be a cyclic polygon whose sides all subtend the angle $\theta=\arccos(1/3)$ at its center. The sides must make one full turn. Yet
 
-| Lean declaration | Mathematical content |
-|---|---|
-| `First.theorem_1_1_full` | Main bound, limit, finite-budget infimum and all three spatial infima |
-| `First.strict_gap` | The single inequality $C_3+10^{-100}<q_3$ |
-| `First.per_coordinate` | Per-coordinate version |
-| `First.measurable_assignment` | The bound also holds for any measurable assignment taking values almost everywhere in the codebook |
-| `First.proposition_A_1` | Original $\delta\ge 10^{-90}$, explicit comparison and strict gap |
-| `First.theorem_2_1_comparison` | Positivity of the original infimum and both comparisons in (2.3) |
-| `First.explicit_comparison` | Formula (2.3) with the explicit substitution $10^{-90}$ |
-| `Quantization3.spatial_infima` | Arbitrary full-rank periods, stationary processes and deterministic lower cube means |
-| `First.representations` | Equivalent forms expressed as lower bounds |
+$$
+5\theta<2\pi<6\theta.
+$$
 
-## Why the local argument gives a global result
+Five sides are too few and six are too many. Figure 1 on page 5 illustrates this contradiction.
 
-1. A window with at most 38 sites either has a hole or has Voronoi patches whose weighted area is bounded below. A cylinder crossing forces a collection of these patches to project onto a disk. Merging nearby sites gives a separated local cover if the bound fails. See `FirstCylinder`, `FirstCrossing`, `FirstProjection`, `FirstSurface` and `FirstMerge`.
-2. In that cover every relevant nearest-site tie has length almost two. The radial description of a single polygon forces consecutive turns that cannot sum to a full turn. The proof handles ties without assuming general position. See `FirstFacet`, `FirstTurns`, `FirstPolygon` and `FirstWindowBound`.
-3. Signed transfer controls the uncovered volume and the weighted areas. Integrating over the location of the window accounts for configurations with more than 38 local sites. The motif itself may contain arbitrarily many sites. See `FirstResidual`, `FirstFacets` and `FirstAverage`.
-4. Periodization and a boundary estimate connect arbitrary codebooks to the periodic infimum. The spatial proofs use stationary random translates for the converse. The stationary model uses nonempty locally finite simple configurations, jointly measurable cost, translation invariance and finite positive intensity. Infinite expected cost is allowed. Deterministic configurations have finite positive limiting density. See `Quantization3` and the `Spatial` modules.
+The difficulty is to exclude configurations that come arbitrarily close to these conditions. Sites may merge, and a large facet may break into many small ones. Section 2 shows that the intervening facets must still project onto a whole disk. This keeps their combined contribution visible in the limit.
 
-## Relation to the manuscript
+## How a local estimate controls all codebooks
 
-The main proof uses a direct area version of Appendix A. In `FirstPatch.lean` the local defect uses the actual uncovered volume and full two-dimensional Hausdorff area of each clipped patch. The factor $1/6$ in the ordered sum accounts for both orders of a pair. This avoids a maximal-triangle optimization in the proof of the main result. The separation scale is $10^{-24}$ and the crossing argument uses explicit finite bounds. A second derivation in `FirstAppendix.lean` handles the manuscript’s own triangle functional. `FirstHeight` proves (2.4) for the supremum of clipped excess distances, including the empty configuration. `FirstTriangle` and `FirstTriangleLower` prove attainment and (2.5) using the Gram determinant. `First.triangle_obstruction` proves the uniform bound on $\Delta(P)$ and `First.proposition_A_1` proves the resulting bound on the infimum. The algebraicity claim about this auxiliary infimum in Theorem 2.1 remains unformalized. None of the quantitative results depends on it.
+**Theorem 2.1, page 3.** For a local set of sites $P$, the quantity $\Delta(P)$ measures both a gap in the covering and departures from the preferred separation across facets. Let $\delta$ be its infimum over sets of at most 38 sites in a fixed ball. The polygon argument gives $\delta>0$.
 
-The earlier three-dimensional development supplies periodic geometry, signed integration and the cubic comparison. `P285Benchmark` and `P285Cubic` supply the benchmark normalization and the equality of coefficients. The local argument is independent of the angle supplement and of any Fourier certificate.
+**Sections 3–5, pages 5–11.** A signed divergence identity relates the local quantities to squared error. The averaging step uses the elementary inequality
 
-## Reproduce the verification
+$$
+\Delta(P)+\frac{\lvert P\rvert}{39}\,\delta\ \ge\ \delta.
+$$
 
-Use elan with a working Internet connection for the first dependency download. Extract the ZIP and run these commands from the directory containing `lakefile.toml`.
+For at most 38 sites, the first term suffices. For 39 or more, the second term suffices. Averaging over translations of the ball turns the site count into a density term. This is why the proof places **no limit on the number of sites in a period**.
 
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
+**Proposition A.1, pages 12–14.** The appendix makes the obstruction quantitative. It proves $\delta\ge10^{-90}$ and deduces the stated gap of $10^{-100}$.
 
-The project pins Lean and Mathlib to v4.37.0. The archive omits build products and dependency caches. `AXIOMS.txt` records the successful audit. `Audit.lean` prints the main types and dependencies and fails if a loaded local declaration uses an axiom outside `propext`, `Classical.choice` and `Quot.sound`. This includes checking for placeholders such as `sorryAx`. On Linux, `sha256sum -c SHA256SUMS` checks the distributed files.
+Section 1.3 treats boundary effects. The same infimum is obtained from arbitrary periodic motifs and stationary simple point processes of finite positive intensity $\lambda$. In the stationary case the quantity being minimized is $\lambda^{2/3}\mathbb E\,\operatorname{dist}(0,X)^2$.
 
-Source manuscript SHA-256  
-`486351201d5c1be759554f3d3324972c8f95a1467c1d2bbd69a126ca981ac70e`
+## Separate Lean 4 formalization
+
+[Lean 4 project (ZIP)](Conway-Sloane-n-3-First-Lean4.zip?raw=true) · [Recorded axiom audit](AXIOMS.txt)
+
+The declaration `ConwaySloane.First.theorem_1_1_full` establishes the main theorem, including its finite-budget, limiting and spatial statements. The manuscript can be read independently of the formalization. Independent human review is pending.
+
+<details>
+<summary>Correspondence with the manuscript and audit details</summary>
+
+Start with `First.lean` and `FirstMain.lean` in the archive. The declarations below are in the namespace `ConwaySloane`.
+
+| Declaration | Mathematical content |
+| --- | --- |
+| `First.strict_gap` and `First.per_coordinate` | Strict bound in the two normalizations |
+| `First.measurable_assignment` | Arbitrary measurable encoders into the codebook |
+| `First.theorem_2_1_comparison` | Positivity of $\delta$ and both comparisons in (2.3) |
+| `First.proposition_A_1` | $\delta\ge 10^{-90}$ and the explicit improvement |
+| `Quantization3.spatial_infima` | Periodic sets, stationary processes and deterministic lower cube means |
+
+One formal argument uses the full area of each clipped facet. A second derivation in `FirstAppendix.lean` treats the manuscript’s largest-inscribed-triangle functional. The auxiliary assertion in Theorem 2.1 that $\delta$ is algebraic lies outside the formalization. The quantitative comparison does not depend on that assertion.
+
+The project pins Lean and Mathlib to v4.37.0. Its README gives the build and audit instructions. The recorded audit lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+| File | SHA-256 |
+| --- | --- |
+| Manuscript | `486351201d5c1be759554f3d3324972c8f95a1467c1d2bbd69a126ca981ac70e` |
+| Lean archive | `ab528be21c70fd8d179f14d0e0c0baae0a0d52dcd8ceb2b277c5d3f0a2708524` |
+
+</details>
