@@ -1,8 +1,17 @@
-# Three proofs of the Conway–Sloane bound in dimension three
+# Three proofs of the Conway–Sloane lower bound in dimension three
 
 **Chih Wei Ling** · Working draft of 17 December 2026
 
-[Read the analytical proof (PDF, 15 pages)](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf) · [Read the Fourier proof (PDF, 24 pages)](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf) · [Read the facets and angles proof (PDF, 32 pages)](Proof%203/ConwaySloaneLB_n%3D3_3rdproof.pdf)
+We present three independent proofs of the Conway–Sloane conjectural lower bound in dimension three, each using a different mathematical approach. All three main results have been formalized in Lean 4.
+
+**Proof 1.** [A local proof of the Conway–Sloane bound in three dimensions](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf)<br>
+*Purely analytical proof · PDF, 15 pages*
+
+**Proof 2.** [Weighted Fourier bounds for three-dimensional vector quantization](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf)<br>
+*Fourier-analytic approach · PDF, 24 pages*
+
+**Proof 3.** [Voronoi facets and dihedral angles in three-dimensional quantization](Proof%203/ConwaySloaneLB_n%3D3_3rdproof.pdf)<br>
+*Computer-assisted geometric proof · PDF, 32 pages*
 
 We prove that the optimal fixed-rate quantization coefficient in three dimensions is **strictly greater than the regular-tetrahedron value proposed by Conway and Sloane**. The gap holds for arbitrarily large codebooks, with no restriction on the shapes or volumes of the cells.
 
