@@ -1,8 +1,11 @@
-# The Conway–Sloane quantization bound in dimensions four through fifteen
+# A proof of the Conway–Sloane lower bound in dimensions four through fifteen
 
-**Chih Wei Ling** · Working draft of 17 December 2026
+**Chih Wei Ling** · Working draft of 18 December 2026
 
-[**Read the manuscript (PDF, 53 pages)**](Conway_Sloane_Dimensions_4_to_15.pdf) · [Verification programs and LaTeX source (ZIP)](Conway_Sloane_Dimensions_4_to_15_Verification.zip)
+[**The Conway–Sloane quantization bound in dimensions four through fifteen**](Conway_Sloane_Dimensions_4_to_15.pdf)<br>
+*Computer-assisted geometric and Fourier-analytic proof · PDF, 53 pages*
+
+[Verification programs and LaTeX source (ZIP)](Conway_Sloane_Dimensions_4_to_15_Verification.zip)
 
 We prove that the optimal fixed-rate quantization coefficient is **strictly greater than the Conway–Sloane regular-simplex bound in every dimension from 4 through 15**. The result holds for arbitrary finite codebooks. The cells may have different shapes and volumes.
 

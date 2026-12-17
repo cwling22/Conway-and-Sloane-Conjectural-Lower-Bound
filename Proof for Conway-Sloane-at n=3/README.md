@@ -64,4 +64,4 @@ $$
 
 The strict Conway–Sloane comparison leaves open whether the body-centered cubic lattice minimizes the error among all arrangements.
 
-[Dimensions 4 through 15](../Proof%20for%20Conway-Sloane-from%20n%3D4%20to%20n%3D15/README.md)
+[Dimensions 4 through 15](../A%20proof%20of%20the%20Conway%E2%80%93Sloane%20lower%20bound%20in%20dimensions%20four%20through%20fifteen/README.md)
