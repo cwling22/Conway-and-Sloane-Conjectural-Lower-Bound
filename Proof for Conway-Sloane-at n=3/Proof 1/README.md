@@ -77,3 +77,5 @@ The project pins Lean and Mathlib to v4.37.0. Its README gives the build and aud
 | Lean archive | `ab528be21c70fd8d179f14d0e0c0baae0a0d52dcd8ceb2b277c5d3f0a2708524` |
 
 </details>
+
+[Proof 2 · Weighted Fourier bounds](../Proof%202/README.md) · [Proof 3 · Facets and angles](../Proof%203/README.md)
