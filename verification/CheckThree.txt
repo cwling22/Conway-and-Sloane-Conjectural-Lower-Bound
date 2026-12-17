@@ -1,0 +1,2 @@
+'CheckThree.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckThree.highRate' depends on axioms: [propext, Classical.choice, Quot.sound]

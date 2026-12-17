@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=16pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162E45}\definecolor{teal}{HTML}{006666}
+\definecolor{soft}{HTML}{EAF5F2}\definecolor{rulegray}{HTML}{A9BFCA}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The Conway-Sloane bound in large dimensions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} VECTOR QUANTIZATION}
+\fancyhead[R]{\sffamily\small\color{ink}Conway--Sloane \quad / \quad Lean 4}
+\fancyfoot[L]{\sffamily\small\color{ink}Proof note\quad $\cdot$\quad Natural logarithms throughout}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage\quad/\quad 3}
+\renewcommand{\headrule}{\color{rulegray}\hrule width \headwidth height 0.6pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\lean}[1]{{\color{teal}\small\texttt{#1}}}
+\newcommand{\bb}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\OO}{O}
+\newcommand{\dd}{\,\mathrm{d}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\heading{The Conway--Sloane bound in large dimensions}
+For $n\ge1$, let $G_n$ be the optimal normalized squared error per coordinate for the uniform unit cube. The codebook $Y$ may be any nonempty finite subset of $\mathbb R^n$. In the Lean project the two formulas below are proved equivalent.
+\[
+ G_n=\lim_{M\to\infty}M^{2/n}\inf_{1\le |Y|\le M}D_n(Y)
+     =\inf_Y |Y|^{2/n}D_n(Y),\qquad
+ D_n(Y)=\frac1n\int_{[0,1]^n}\min_{y\in Y}\|x-y\|_2^2\dd x.
+\]
+Let $B_n$ be the sphere bound and $C_n$ the proposed lower bound in Conway and Sloane, equations (2) and (4). Write $L=\log n$, $\gamma$ for the Euler--Mascheroni constant, $H_j=\sum_{i=1}^{j}1/i$ and $a_n=1+2(1-\gamma)/n$. The functions $f_n$ are defined by the recurrence on page 3.
+\[
+ B_n=\frac{\Gamma(1+n/2)^{2/n}}{(n+2)\pi},\quad
+ C_n=\frac{n+3-2H_{n+2}}{4n(n+1)}
+ (n+1)^{1/n}(n!)^{4/n} f_n(n)^{2/n}.
+\]
+\bb{\textbf{Theorem, conditional on one estimate.} Assume
+\[
+  \frac{G_n}{B_n}=a_n+\OO\!\left(\frac{L\log L}{n^2}\right).
+  \tag{G}
+\]
+Then $\displaystyle\lim_{n\to\infty}\frac{n^2(G_n-C_n)}{B_n(\log n)^2}=2$.
+In particular, $G_n>C_n$ in all sufficiently large dimensions.}
+\subh{Proof of the implication}
+Pages 2 and 3 establish the following expansion independently of (G).
+\[
+ \frac{C_n}{B_n}=a_n-\frac{2L^2}{n^2}+\OO\!\left(\frac{L}{n^2}\right).
+ \tag{C}
+\]
+Subtract (C) from (G). Since $\log L\ge1$ eventually, the larger error term absorbs the smaller one. Dividing by $L^2/n^2$ gives
+\[
+ \frac{n^2(G_n-C_n)}{B_n L^2}
+ =2+\OO\!\left(\frac{\log L}{L}\right)\longrightarrow 2.
+\]
+In particular this ratio eventually exceeds $1$. As $B_n>0$ and $L>0$ for $n>1$, the gap is eventually greater than $B_nL^2/n^2$.\hfill$\square$
+\subh{What remains}
+The Lean theorem \lean{large\_dimensions\_of\_gExpansion} takes (G) as its sole argument. Its proof gives no numerical cutoff. To obtain the full conjecture by this route one also needs to cover the dimensions below a valid cutoff.
+For eventual strictness alone, \lean{eventual\_of\_lower\_estimate} shows that the weaker one-sided bound $G_n/B_n\ge a_n-bL^2/n^2$ for some fixed $b<2$ and all large $n$ suffices.
+
+\newpage
+\heading{Why the second-order coefficient is $-2$}
+Ordentlich's Appendix C proves Lemma II.9 by comparing the Zador upper bound with $C_n$. Equation (172) groups terms of order $L^2/n^2$ into the error. To determine the sign of the gap we keep the quadratic term in that logarithm and compare directly with $B_n$.
+\subh{Normalize the Schläfli factor}
+Put
+\[
+ A_n=\frac{\sqrt n\,2^n\Gamma(1+n/2)}{\pi^{n/2}(n!)^2},
+ \qquad
+ \rho_n=\frac{f_n(n)}{A_n e^{-1}}-1,\qquad
+ x_n=\frac{3-2H_{n+2}}{n}.
+\]
+The bound $|\rho_n|\le128/(n+15)$ is proved on page 3. Substitution in the definitions of $B_n$ and $C_n$ cancels the factorial and Gamma factors exactly. It gives
+\[
+ \frac{C_n}{B_n}=
+ (1+x_n)\frac{1+2/n}{1+1/n}\,
+ \big[n(n+1)\big]^{1/n}e^{-2/n}(1+\rho_n)^{2/n}.
+\]
+Consequently, using $\log(1+\rho_n)=O(1/n)$ for large $n$,
+\begin{align*}
+ \log\frac{C_n}{B_n}
+ &=\log(1+x_n)+\log(1+2/n)-\log(1+1/n)\\
+ &\quad +\frac{\log n+\log(n+1)}{n}-\frac2n+\frac2n\log(1+\rho_n)\\
+ &=\log(1+x_n)+\frac{2L-1}{n}+O(n^{-2}).
+\end{align*}
+\subh{Retain the square}
+The harmonic estimate $0<H_{n+2}-\log n-\gamma<3/n$ gives
+\[
+ x_n=\frac{3-2\gamma-2L}{n}+O(n^{-2}),\qquad
+ \frac{x_n^2}{2}=\frac{2L^2}{n^2}+O\!\left(\frac{L}{n^2}\right).
+\]
+Since $|x_n|^3=O(L^3/n^3)=o(L/n^2)$, the Taylor expansion yields
+\[
+ \log(1+x_n)=\frac{3-2\gamma-2L}{n}
+       -\frac{2L^2}{n^2}+O\!\left(\frac{L}{n^2}\right).
+\]
+The terms $\pm 2L/n$ now cancel. The logarithm of the ratio is $O(1/n)$, so exponentiating changes the remainder by only $O(1/n^2)$. This proves (C).
+\subh{Correspondence with Lean}
+\lean{AppendixC.harmonic\_log} proves the quadratic expansion. For comparison with Ordentlich's equation (54), the Lean proof writes the exact cancellation in two steps, \lean{log\_ratio\_eq} and \lean{coeff\_log\_eq}, and also bounds the individual Stirling remainders. The theorem \lean{cExpansion} has no hypotheses.
+
+\newpage
+\heading{A direct estimate from the recurrence}
+Let $m=n-1$, $F_m(t)=f_{m+1}(m+t)$ and $0\le t\le 1$. The Schläfli functions use Conway and Sloane's normalization on page 108. Define
+\[
+ P_m(t)=A_{m+1}t^{m/2}e^{-t},\qquad w_m(t)=\frac{64(t+t^2)}{m+16}.
+\]
+\bb{\textbf{Uniform comparison.} For every integer $m\ge0$ and all $0\le t\le1$,
+\[
+  P_m(t)(1-w_m(t))\le F_m(t)\le P_m(t)(1+w_m(t)).
+  \tag{*}
+\]}
+\subh{Base cases}
+Here $A_1=1$, $A_2=\sqrt{2}/\pi$, $F_0(t)=1$ and $F_1(t)=\arccos(1/(1+t))/\pi$. The sine and tangent bounds at the half angle give
+\[
+ (1-t)\sqrt{2t}\le\arccos(1/(1+t))\le\sqrt{2t}.
+\]
+For $m=0,1$ we have $w_m(t)\ge t+t^2$ and $1\le e^t\le1+t+t^2$. These inequalities give both base cases of (*).
+\subh{Step from $m-2$ to $m$}
+Suppose $m\ge2$ and (*) holds at $m-2$. Differentiation of the recurrence gives
+\[
+ F_m(0)=0,\quad F'_m(t)=\frac{F_{m-2}(t)}{\pi(m+t)\sqrt{(m+t)^2-1}},\qquad
+ K=\frac{m\sqrt{m^2-1}}{(m+t)\sqrt{(m+t)^2-1}}.
+\]
+The Gamma functional equation gives $A_{m-1}=\pi(m/2)m\sqrt{m^2-1}\,A_{m+1}$. On $0<t<1$, divide derivatives by the positive factor $\frac{m}{2t}P_m(t)$. The induction hypothesis puts the rescaled derivative of $F_m$ between $K(1\pm w_{m-2})$. The corresponding derivatives of the proposed bounds are $d(1\pm w_m)\pm(2t/m)w'_m$ with $d=1-2t/m$.
+It therefore suffices to show
+\[
+ |K-d|+K w_{m-2}\le d w_m+\frac{2t}{m}w'_m .
+\]
+Write $K=uv$ with $u=m/(m+t)$ and $v=(1+(2mt+t^2)/(m^2-1))^{-1/2}$. Then $0<v\le u\le1$. Using $u+v-1\le K\le u^2$, the tangent bounds $u\ge1-t/m$ and $v\ge1-(2mt+t^2)/(2(m^2-1))$ give
+\[
+ d-\frac{2t}{m^3}-\frac{3t^2}{m^2}\le K\le d+\frac{3t^2}{m^2}.
+\]
+Since $K\le1$ and $t\le1$,
+\[
+ d+\frac2m-K\left(1+\frac{2}{m+14}\right)
+ \ge \frac2m-\frac2{m+14}-\frac{3}{m^2}\ge\frac{1}{2m^2}.
+\]
+Substituting $w_{m-2}=w_m(1+2/(m+14))$ now gives
+\[
+ d w_m+\frac{2t}{m}w'_m-Kw_{m-2}\ge\frac{w_m}{2m^2}+\frac{128t^2}{m(m+16)}
+ \ge\frac{2t}{m^3}+\frac{3t^2}{m^2}\ge|K-d|.
+\]
+All three functions vanish at zero, so the derivative comparison proves (*). Taking $t=1$ gives $|\rho_n|\le128/(n+15)$.\hfill$\square$
+
+\vfill
+{\footnotesize \textbf{Sources.} J. H. Conway and N. J. A. Sloane, \href{https://doi.org/10.1109/TIT.1985.1056993}{IEEE Trans. Inform. Theory 31 (1985), 106--109}, equations (1), (2), (4), (5) and Section II. O. Ordentlich, \href{https://arxiv.org/abs/2506.19791v4}{arXiv:2506.19791v4}, Lemma II.9, equation (54) and Appendix C, especially equations (165) and (170)--(174).}
+\end{document}
