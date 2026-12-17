@@ -78,4 +78,4 @@ The Lean project records the checksum of an earlier typesetting of the 17 Decemb
 
 </details>
 
-[Proof 1 · Local geometry](../Proof%201/README.md) · [Proof 2 · Weighted Fourier bounds](../Proof%202/README.md)
+[Proof 1 · Local geometry](../Proof%201%20-%20A%20local%20proof%20of%20the%20Conway%E2%80%93Sloane%20bound%20in%20three%20dimensions/README.md) · [Proof 2 · Weighted Fourier bounds](../Proof%202%20-%20Weighted%20Fourier%20bounds%20for%20three-dimensional%20vector%20quantization/README.md)

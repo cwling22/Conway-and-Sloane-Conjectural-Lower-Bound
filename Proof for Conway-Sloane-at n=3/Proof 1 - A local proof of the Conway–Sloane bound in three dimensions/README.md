@@ -78,4 +78,4 @@ The project pins Lean and Mathlib to v4.37.0. Its README gives the build and aud
 
 </details>
 
-[Proof 2 · Weighted Fourier bounds](../Proof%202/README.md) · [Proof 3 · Facets and angles](../Proof%203/README.md)
+[Proof 2 · Weighted Fourier bounds](../Proof%202%20-%20Weighted%20Fourier%20bounds%20for%20three-dimensional%20vector%20quantization/README.md) · [Proof 3 · Facets and angles](../Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/README.md)

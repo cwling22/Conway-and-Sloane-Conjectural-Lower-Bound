@@ -79,4 +79,4 @@ The verification ZIP above repackages the original Python programs and numerical
 python3 CompareInputs.py /path/to/extracted/verification
 ```
 
-[Proof 1 · Local geometry](../Proof%201/README.md) · [Proof 3 · Facets and angles](../Proof%203/README.md)
+[Proof 1 · Local geometry](../Proof%201%20-%20A%20local%20proof%20of%20the%20Conway%E2%80%93Sloane%20bound%20in%20three%20dimensions/README.md) · [Proof 3 · Facets and angles](../Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/README.md)

@@ -4,13 +4,13 @@
 
 We present three independent proofs of the Conway–Sloane conjectural lower bound in dimension three, each using a different mathematical approach. All three main results have been formalized in Lean 4.
 
-**Proof 1.** [A local proof of the Conway–Sloane bound in three dimensions](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf)<br>
+**Proof 1.** [A local proof of the Conway–Sloane bound in three dimensions](Proof%201%20-%20A%20local%20proof%20of%20the%20Conway%E2%80%93Sloane%20bound%20in%20three%20dimensions/ConwaySloaneLB_n%3D3_1stproof.pdf)<br>
 *Purely analytical proof · PDF, 15 pages*
 
-**Proof 2.** [Weighted Fourier bounds for three-dimensional vector quantization](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf)<br>
+**Proof 2.** [Weighted Fourier bounds for three-dimensional vector quantization](Proof%202%20-%20Weighted%20Fourier%20bounds%20for%20three-dimensional%20vector%20quantization/ConwaySloaneLB_n%3D3_2ndproof.pdf)<br>
 *Fourier-analytic approach · PDF, 24 pages*
 
-**Proof 3.** [Voronoi facets and dihedral angles in three-dimensional quantization](Proof%203/ConwaySloaneLB_n%3D3_3rdproof.pdf)<br>
+**Proof 3.** [Voronoi facets and dihedral angles in three-dimensional quantization](Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/ConwaySloaneLB_n%3D3_3rdproof.pdf)<br>
 *Computer-assisted geometric proof · PDF, 32 pages*
 
 We prove that the optimal fixed-rate quantization coefficient in three dimensions is **strictly greater than the regular-tetrahedron value proposed by Conway and Sloane**. The gap holds for arbitrarily large codebooks, with no restriction on the shapes or volumes of the cells.
@@ -39,9 +39,9 @@ The three manuscripts use **total squared error per vector**. In the per-coordin
 
 | Manuscript | Main bound, in total-error units | Method |
 | --- | --- | --- |
-| [Proof 1 · A local proof](Proof%201/README.md) | $q_3>C_3+10^{-100}$ | Analytical |
-| [Proof 2 · Weighted Fourier bounds](Proof%202/README.md) | $q_3>0.2336570837$ | Computer-assisted |
-| [Proof 3 · Voronoi facets and dihedral angles](Proof%203/README.md) | $q_3>0.233745491716$ | Computer-assisted |
+| [Proof 1 · A local proof](Proof%201%20-%20A%20local%20proof%20of%20the%20Conway%E2%80%93Sloane%20bound%20in%20three%20dimensions/README.md) | $q_3>C_3+10^{-100}$ | Analytical |
+| [Proof 2 · Weighted Fourier bounds](Proof%202%20-%20Weighted%20Fourier%20bounds%20for%20three-dimensional%20vector%20quantization/README.md) | $q_3>0.2336570837$ | Computer-assisted |
+| [Proof 3 · Voronoi facets and dihedral angles](Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/README.md) | $q_3>0.233745491716$ | Computer-assisted |
 
 A regular tetrahedron has dihedral angle $\theta=\arccos(1/3)$. Five such angles fall short of a full turn and six exceed it. This rules out a tiling by regular tetrahedra. The harder question is whether a sequence of increasingly complicated quantizers could approach the error of that hypothetical tiling.
 
@@ -55,7 +55,7 @@ Proofs 1 and 3 share a signed divergence identity. They use the angle obstructio
 
 ## What remains open
 
-The [Lean formalization of Proof 3](Proof%203/README.md#a-stronger-disk-estimate-in-lean-4) strengthens the disk estimate beyond the manuscript’s two bounds. Together with the upper bound from the body-centered cubic lattice, it gives
+The [Lean formalization of Proof 3](Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/README.md#a-stronger-disk-estimate-in-lean-4) strengthens the disk estimate beyond the manuscript’s two bounds. Together with the upper bound from the body-centered cubic lattice, it gives
 
 $$
 0.233745504293 < q_3 \le \frac{19}{64\sqrt[3]{2}}
