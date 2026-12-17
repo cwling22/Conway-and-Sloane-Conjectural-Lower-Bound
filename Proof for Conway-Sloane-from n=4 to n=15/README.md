@@ -1,6 +1,6 @@
 # The Conway–Sloane quantization bound in dimensions four through fifteen
 
-**Chih Wei Ling** · Working draft of 18 December 2026
+**Chih Wei Ling** · Working draft of 17 December 2026
 
 [**Read the manuscript (PDF, 53 pages)**](Conway_Sloane_Dimensions_4_to_15.pdf) · [Verification programs and LaTeX source (ZIP)](Conway_Sloane_Dimensions_4_to_15_Verification.zip)
 

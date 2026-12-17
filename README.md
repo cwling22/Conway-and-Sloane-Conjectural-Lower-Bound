@@ -1,5 +1,7 @@
 # The Conway–Sloane Conjecture on Vector Quantization
 
+**Chih Wei Ling** · Working draft of 17 December 2026
+
 ## What does the conjecture say?
 
 A vector quantizer represents each input vector by one of $M$ output points. How small can the average squared error be if we choose those points as well as possible?

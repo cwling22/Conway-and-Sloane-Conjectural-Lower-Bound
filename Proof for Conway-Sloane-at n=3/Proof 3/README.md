@@ -1,6 +1,8 @@
 # Voronoi facets and dihedral angles in three-dimensional quantization
 
-**Chih Wei Ling** · [Compare the three proofs](../README.md)
+**Chih Wei Ling** · Working draft of 17 December 2026
+
+[Compare the three proofs](../README.md)
 
 We prove the strongest lower bound of the three manuscripts. For every budget of $N\ge1$ reproduction points and a uniform point in the unit cube, **Theorem 1.1** gives
 
