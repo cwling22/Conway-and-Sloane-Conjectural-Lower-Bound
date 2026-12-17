@@ -42,7 +42,11 @@ For at most 38 sites, the first term suffices. For 39 or more, the second term s
 
 **Proposition A.1, pages 12–14.** The appendix makes the obstruction quantitative. It proves $\delta\ge10^{-90}$ and deduces the stated gap of $10^{-100}$.
 
-Section 1.3 treats boundary effects. The same infimum is obtained from arbitrary periodic motifs and stationary simple point processes of finite positive intensity $\lambda$. In the stationary case the quantity being minimized is $\lambda^{2/3}\mathbb E\,\operatorname{dist}(0,X)^2$.
+Section 1.3 treats boundary effects. The same infimum is obtained from arbitrary periodic motifs and stationary simple point processes of finite positive intensity $\lambda$. For a stationary process $X$, the quantity being minimized is
+
+$$
+\lambda^{2/3}\mathbb{E}\left[\mathrm{dist}(0,X)^2\right].
+$$
 
 ## Separate Lean 4 formalization
 
