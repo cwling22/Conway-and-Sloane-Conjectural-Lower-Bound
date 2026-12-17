@@ -1,0 +1,184 @@
+def ConwaySloane.Quantization3.q3 : ℝ :=
+⨅ M, ConwaySloane.Three.periodicQ M
+def ConwaySloane.Quantization3.DN : ℕ → ℝ :=
+fun N => ⨅ C, ∫ (x : ConwaySloane.Point 3) in ConwaySloane.cube 3, ConwaySloane.error (↑C) x
+def ConwaySloane.Quantization3.Ω : ℝ :=
+3 * Real.arccos (1 / 3) - Real.pi
+def ConwaySloane.Quantization3.C3 : ℝ :=
+43 / 120 * (3 * ConwaySloane.Quantization3.Ω / Real.pi) ^ (2 / 3)
+ConwaySloane.Quantization3.budget_infimum :
+  ConwaySloane.Quantization3.q3 = ⨅ N, ↑↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN ↑N
+'ConwaySloane.Quantization3.budget_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.q3_eq : ConwaySloane.Quantization3.q3 = 3 * ConwaySloane.G 3
+'ConwaySloane.Quantization3.q3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.C3_eq : ConwaySloane.Quantization3.C3 = 3 * ConwaySloane.lowerBound 3
+'ConwaySloane.Quantization3.C3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.local_defect (P : Finset ConwaySloane.Three.Vec) (hc : P.card ≤ 38) :
+  10 ^ (-90) ≤ ConwaySloane.First.defect P
+'ConwaySloane.First.local_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.no_tied_cover (P : Finset ConwaySloane.Three.Vec)
+  (hc : ∀ (z : ConwaySloane.Three.Vec), ‖z‖ ≤ 2 * ConwaySloane.First.R → ∃ p ∈ P, ‖z - p‖ < ConwaySloane.First.R)
+  (ht :
+    ∀ (z : ConwaySloane.Three.Vec),
+      ‖z‖ ≤ 2 * ConwaySloane.First.R →
+        ∀ (p q : ConwaySloane.Three.Vec),
+          p ≠ q →
+            ConwaySloane.First.Nearest P z p → ConwaySloane.First.Nearest P z q → 2 - ConwaySloane.First.ε < ‖p - q‖) :
+  False
+'ConwaySloane.First.no_tied_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.extract_cover {P : Finset ConwaySloane.Three.Vec} (hc : P.card ≤ 38)
+  (hd : ConwaySloane.First.defect P < 10 ^ (-90)) :
+  ∃ T,
+    (∀ (z : ConwaySloane.Three.Vec), ‖z‖ ≤ 2 * ConwaySloane.First.R → ∃ p ∈ T, ‖z - p‖ < ConwaySloane.First.R) ∧
+      ∀ (z : ConwaySloane.Three.Vec),
+        ‖z‖ ≤ 2 * ConwaySloane.First.R →
+          ∀ (p q : ConwaySloane.Three.Vec),
+            p ≠ q →
+              ConwaySloane.First.Nearest T z p → ConwaySloane.First.Nearest T z q → 2 - ConwaySloane.First.ε < ‖p - q‖
+'ConwaySloane.First.extract_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.residual_budget (M : ConwaySloane.Three.UnitMotif) (hs : ConwaySloane.Three.Simplicial M) {L : ℝ}
+  (hL : 0 < L) (hJ : L ^ 2 * ConwaySloane.Three.spatialJ M = 3 / 5 * (43 / 36)) :
+  (∫ (x : ConwaySloane.Point 3) in ConwaySloane.cube 3,
+        ConwaySloane.First.tail (L ^ 2 * ConwaySloane.Three.periodicError M x)) +
+      ∑ F, ConwaySloane.First.facetCharge hL F ≤
+    500 * (ConwaySloane.First.density M L * ConwaySloane.First.sphereVol - ConwaySloane.Three.F0)
+'ConwaySloane.First.residual_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.defect_le_paid {M : ConwaySloane.Three.UnitMotif} {L : ℝ} {x : ConwaySloane.Point 3}
+  (hs : ConwaySloane.Three.Simplicial M) (hL : 0 < L) (hx : x ∈ ConwaySloane.cube 3) :
+  ConwaySloane.First.defect (ConwaySloane.First.localSites M L x) ≤
+    ConwaySloane.First.paid M hL (ConwaySloane.First.grid L) x
+'ConwaySloane.First.defect_le_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.averaged {δ : ℝ} (hd : 0 < δ) (ho : ConwaySloane.First.Obstruction δ)
+  (M : ConwaySloane.Three.UnitMotif) (hs : ConwaySloane.Three.Simplicial M) {L : ℝ} (hL : 0 < L)
+  (hJ : L ^ 2 * ConwaySloane.Three.spatialJ M = 3 / 5 * (43 / 36)) :
+  δ ≤
+    500 * ConwaySloane.First.W *
+        (ConwaySloane.First.density M L * ConwaySloane.First.sphereVol - ConwaySloane.Three.F0) +
+      δ / 39 * (ConwaySloane.First.density M L * ConwaySloane.First.outerVol)
+'ConwaySloane.First.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.explicit_comparison :
+  ConwaySloane.First.comparison (10 ^ (-90)) ≤ ConwaySloane.Quantization3.q3 ∧
+    ConwaySloane.Quantization3.C3 < ConwaySloane.First.comparison (10 ^ (-90))
+'ConwaySloane.First.explicit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.strict_gap : ConwaySloane.Quantization3.C3 + 10 ^ (-100) < ConwaySloane.Quantization3.q3
+'ConwaySloane.First.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.theorem_1_1 :
+  (∀ (N : ℕ), 0 < N → ConwaySloane.Quantization3.q3 ≤ ↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN N) ∧
+    Filter.Tendsto (fun m => ↑m ^ (2 / 3) * ConwaySloane.Quantization3.DN m) Filter.atTop
+        (nhds ConwaySloane.Quantization3.q3) ∧
+      ConwaySloane.Quantization3.q3 = ⨅ N, ↑↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN ↑N ∧
+        ConwaySloane.Quantization3.C3 + 10 ^ (-100) < ConwaySloane.Quantization3.q3
+'ConwaySloane.First.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.per_coordinate : ConwaySloane.lowerBound 3 + 10 ^ (-100) / 3 < ConwaySloane.G 3
+'ConwaySloane.First.per_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.measurable_assignment {N : ℕ} (C : ConwaySloane.Codebook 3) (hc : C.sites.card ≤ N)
+  (Q : ConwaySloane.Point 3 → ConwaySloane.Point 3) (hm : Measurable Q)
+  (hr : ∀ᵐ (x : ConwaySloane.Point 3) ∂MeasureTheory.volume.restrict (ConwaySloane.cube 3), Q x ∈ C.sites) :
+  ConwaySloane.Quantization3.C3 + 10 ^ (-100) <
+    ↑N ^ (2 / 3) * ∫ (x : ConwaySloane.Point 3) in ConwaySloane.cube 3, ConwaySloane.sqDist x (Q x)
+'ConwaySloane.First.measurable_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.cube_comparison (X : ConwaySloane.Quantization3.Configuration) {η L : ℝ} (hη : 0 < η)
+  (hL : 0 < L) :
+  ConwaySloane.Quantization3.q3 * (X.density L + ConwaySloane.Quantization3.Boundary.extraDensity η L) ^ (-(2 / 3)) ≤
+    X.mean L + 2 * η ^ 2
+'ConwaySloane.Quantization3.cube_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.deterministic_bound (X : ConwaySloane.Quantization3.Configuration) {ρ : ℝ} (hρ : 0 < ρ)
+  (hd : Filter.Tendsto X.density Filter.atTop (nhds ρ)) :
+  ↑(ConwaySloane.Quantization3.q3 * ρ ^ (-(2 / 3))) ≤ Filter.liminf (fun L => ↑(X.mean L)) Filter.atTop
+'ConwaySloane.Quantization3.deterministic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.stationary_void_bound.{u_1} {S : Type u_1} [MeasurableSpace S] {μ : MeasureTheory.Measure S}
+  {X : S → ConwaySloane.Quantization3.Configuration} {ρ : ℝ} [MeasureTheory.IsProbabilityMeasure μ] (hρ : 0 < ρ)
+  (h : ConwaySloane.Quantization3.HomogeneousMoments μ X ρ) :
+  ENNReal.ofReal (ConwaySloane.Quantization3.q3 * ρ ^ (-(2 / 3))) ≤
+    ∫⁻ (r : ℝ) in Set.Ioi 0, μ {s | (X s).void 0 r} * ENNReal.ofReal (2 * r)
+'ConwaySloane.Quantization3.stationary_void_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.le_q3_iff_stationary {a : ℝ} :
+  a ≤ ConwaySloane.Quantization3.q3 ↔
+    ∀ (T : Type) [inst : MeasurableSpace T] (ν : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure ν]
+      (Y : T → ConwaySloane.Quantization3.Configuration) (d : ℝ),
+      0 < d →
+        ConwaySloane.Quantization3.Stationary ν Y d →
+          ENNReal.ofReal (a * d ^ (-(2 / 3))) ≤ ∫⁻ (s : T), ENNReal.ofReal ((Y s).cost 0) ∂ν
+'ConwaySloane.Quantization3.le_q3_iff_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.representations (a : ℝ) :
+  (a ≤ ConwaySloane.Quantization3.q3 ↔ ∀ (M : ConwaySloane.Three.UnitMotif), a ≤ ConwaySloane.Three.periodicQ M) ∧
+    (a ≤ ConwaySloane.Quantization3.q3 ↔
+        ∀ (T : Type) [inst : MeasurableSpace T] (ν : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure ν]
+          (Y : T → ConwaySloane.Quantization3.Configuration) (d : ℝ),
+          0 < d →
+            ConwaySloane.Quantization3.Stationary ν Y d →
+              ENNReal.ofReal (a * d ^ (-(2 / 3))) ≤ ∫⁻ (s : T), ENNReal.ofReal ((Y s).cost 0) ∂ν) ∧
+      (a ≤ ConwaySloane.Quantization3.q3 ↔
+        ∀ (X : ConwaySloane.Quantization3.Configuration) (d : ℝ),
+          0 < d →
+            Filter.Tendsto X.density Filter.atTop (nhds d) →
+              ↑(a * d ^ (-(2 / 3))) ≤ Filter.liminf (fun L => ↑(X.mean L)) Filter.atTop)
+'ConwaySloane.First.representations' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.stationary_gap {T : Type} [MeasurableSpace T] (ν : MeasureTheory.Measure T)
+  [MeasureTheory.IsProbabilityMeasure ν] (Y : T → ConwaySloane.Quantization3.Configuration) (d : ℝ) (hd : 0 < d)
+  (hy : ConwaySloane.Quantization3.Stationary ν Y d) :
+  ENNReal.ofReal ((ConwaySloane.Quantization3.C3 + 10 ^ (-100)) * d ^ (-(2 / 3))) <
+    ∫⁻ (s : T), ENNReal.ofReal ((Y s).cost 0) ∂ν
+'ConwaySloane.First.stationary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.le_q3_iff_deterministic {a : ℝ} :
+  a ≤ ConwaySloane.Quantization3.q3 ↔
+    ∀ (X : ConwaySloane.Quantization3.Configuration) (ρ : ℝ),
+      0 < ρ →
+        Filter.Tendsto X.density Filter.atTop (nhds ρ) →
+          ↑(a * ρ ^ (-(2 / 3))) ≤ Filter.liminf (fun L => ↑(X.mean L)) Filter.atTop
+'ConwaySloane.Quantization3.le_q3_iff_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.periodic_infimum : ConwaySloane.Quantization3.q3 = ⨅ M, M.coefficient
+'ConwaySloane.Quantization3.periodic_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.Motif.coefficient_eq (M : ConwaySloane.Quantization3.Motif) {D : Set (ConwaySloane.Point 3)}
+  (hD : MeasureTheory.IsAddFundamentalDomain (↥M.lattice) D MeasureTheory.volume) :
+  M.coefficient =
+    (↑M.sites.card / MeasureTheory.volume.real D) ^ (2 / 3) *
+      ((MeasureTheory.volume.real D)⁻¹ * ∫ (t : ConwaySloane.Point 3) in D, (M.sample 0).cost t)
+'ConwaySloane.Quantization3.Motif.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.Quantization3.spatial_infima :
+  ConwaySloane.Quantization3.q3 = ⨅ M, M.coefficient ∧
+    ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.stationaryCosts ∧
+      ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.deterministicCosts
+'ConwaySloane.Quantization3.spatial_infima' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.height_lower_volume (P : Finset ConwaySloane.Three.Vec) :
+  ConwaySloane.First.height P ^ 3 / 2 ≤ MeasureTheory.volume.real (ConwaySloane.First.uncovered P)
+'ConwaySloane.First.height_lower_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.T_attained {P : Finset ConwaySloane.Three.Vec} {p q : ConwaySloane.Three.Vec}
+  (hn : (ConwaySloane.First.patch P p q).Nonempty) :
+  ∃ x ∈ ConwaySloane.First.patch P p q,
+    ∃ y ∈ ConwaySloane.First.patch P p q,
+      ∃ z ∈ ConwaySloane.First.patch P p q, ConwaySloane.First.triangleArea x y z = ConwaySloane.First.T P p q
+'ConwaySloane.First.T_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.patch_area_le_four_T (P : Finset ConwaySloane.Three.Vec) {p q : ConwaySloane.Three.Vec}
+  (hpq : p ≠ q) : ConwaySloane.First.area.real (ConwaySloane.First.patch P p q) ≤ 4 * ConwaySloane.First.T P p q
+'ConwaySloane.First.patch_area_le_four_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.triangle_obstruction (P : Finset ConwaySloane.Three.Vec) (hc : P.card ≤ 38) :
+  10 ^ (-90) ≤ ConwaySloane.First.Δ P
+'ConwaySloane.First.triangle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.proposition_A_1 :
+  10 ^ (-90) ≤ ConwaySloane.First.δ ∧
+    ConwaySloane.First.comparison (10 ^ (-90)) ≤ ConwaySloane.Quantization3.q3 ∧
+      ConwaySloane.Quantization3.C3 + 10 ^ (-100) < ConwaySloane.Quantization3.q3
+'ConwaySloane.First.proposition_A_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.theorem_1_1_full :
+  (∀ (N : ℕ), 0 < N → ConwaySloane.Quantization3.q3 ≤ ↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN N) ∧
+    Filter.Tendsto (fun m => ↑m ^ (2 / 3) * ConwaySloane.Quantization3.DN m) Filter.atTop
+        (nhds ConwaySloane.Quantization3.q3) ∧
+      ConwaySloane.Quantization3.q3 = ⨅ N, ↑↑N ^ (2 / 3) * ConwaySloane.Quantization3.DN ↑N ∧
+        ConwaySloane.Quantization3.C3 + 10 ^ (-100) < ConwaySloane.Quantization3.q3 ∧
+          ConwaySloane.Quantization3.q3 = ⨅ M, M.coefficient ∧
+            ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.stationaryCosts ∧
+              ENNReal.ofReal ConwaySloane.Quantization3.q3 = sInf ConwaySloane.Quantization3.deterministicCosts
+'ConwaySloane.First.theorem_1_1_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.patch_triangle_comparison (P : Finset ConwaySloane.Three.Vec) {p q : ConwaySloane.Three.Vec}
+  (hpq : p ≠ q) :
+  ConwaySloane.First.T P p q ≤ ConwaySloane.First.area.real (ConwaySloane.First.patch P p q) ∧
+    ConwaySloane.First.area.real (ConwaySloane.First.patch P p q) ≤ 4 * ConwaySloane.First.T P p q
+'ConwaySloane.First.patch_triangle_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConwaySloane.First.theorem_2_1_comparison :
+  0 < ConwaySloane.First.δ ∧
+    ConwaySloane.First.comparison ConwaySloane.First.δ ≤ ConwaySloane.Quantization3.q3 ∧
+      ConwaySloane.Quantization3.C3 < ConwaySloane.First.comparison ConwaySloane.First.δ
+'ConwaySloane.First.theorem_2_1_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 2009 local declarations, including 1480 theorem declarations (including generated ones), across 121 modules with declarations.
+Only propext, Classical.choice and Quot.sound are permitted. No other axioms were found.
