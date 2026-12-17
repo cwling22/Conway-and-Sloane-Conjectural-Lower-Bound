@@ -1,0 +1,931 @@
+def ConwaySloane.lowerBound : ℕ → ℝ :=
+fun n =>
+  have d := ↑n;
+  (d + 3 - 2 * ConwaySloane.H (n + 2)) / (4 * d * (d + 1)) * (d + 1) ^ (1 / d) * ↑n.factorial ^ (4 / d) *
+    ConwaySloane.schlafli n d ^ (2 / d)
+structure ConwaySloane.Codebook (n : ℕ) : Type
+number of parameters: 1
+fields:
+  ConwaySloane.Codebook.sites : Finset (ConwaySloane.Point n)
+  ConwaySloane.Codebook.nonempty : self.sites.Nonempty
+constructor:
+  ConwaySloane.Codebook.mk {n : ℕ} (sites : Finset (ConwaySloane.Point n)) (nonempty : sites.Nonempty) :
+    ConwaySloane.Codebook n
+def ConwaySloane.cube : (n : ℕ) → Set (ConwaySloane.Point n) :=
+fun n => Set.Icc 0 fun x => 1
+def ConwaySloane.sqDist : {n : ℕ} → ConwaySloane.Point n → ConwaySloane.Point n → ℝ :=
+fun {n} x y => ∑ j, (x j - y j) ^ 2
+def ConwaySloane.error : {n : ℕ} → ConwaySloane.Codebook n → ConwaySloane.Point n → ℝ :=
+fun {n} C x => C.sites.inf' ⋯ fun y => ConwaySloane.sqDist x y
+def ConwaySloane.mse : {n : ℕ} → ConwaySloane.Codebook n → ℝ :=
+fun {n} C => (∫ (x : ConwaySloane.Point n) in ConwaySloane.cube n, ConwaySloane.error C x) / ↑n
+def ConwaySloane.nsm : {n : ℕ} → ConwaySloane.Codebook n → ℝ :=
+fun {n} C => ↑C.sites.card ^ (2 / ↑n) * ConwaySloane.mse C
+def ConwaySloane.G : ℕ → ℝ :=
+fun n => ⨅ C, ConwaySloane.nsm C
+def ConwaySloane.Dim.D : ℕ → ℕ → ℝ :=
+fun n N => ⨅ X, ∫ (x : ConwaySloane.Point n) in ConwaySloane.cube n, ConwaySloane.error (↑X) x
+def ConwaySloane.Dim.q : ℕ → ℝ :=
+fun n => ⨅ M, periodicQ M
+ConwaySloane.Dim.q_eq {n : ℕ} (hn : 0 < n) : q n = ↑n * ConwaySloane.G n
+ConwaySloane.tendsto_scaledOptimal {n : ℕ} (hn : 0 < n) : ConwaySloane.IsQuantizationConstant n (ConwaySloane.G n)
+'ConwaySloane.tendsto_scaledOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ConwaySloane.Dim.budget : ℕ → ℕ → ℝ :=
+fun n N => ↑N ^ (2 / ↑n) * D n N
+def ConwaySloane.Dim.C : ℕ → ℝ :=
+fun n => ↑n * ConwaySloane.lowerBound n
+ConwaySloane.Dim.complete_target : Target
+ConwaySloane.Dim.conway_sloane_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n
+ConwaySloane.Dim.all_budgets_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) (N : ℕ) (hN : 1 ≤ N) :
+  C n < q n ∧ q n ≤ budget n N
+ConwaySloane.Dim.assignments_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) {N : ℕ} (X : ConwaySloane.Codebook n)
+  (hc : X.sites.card ≤ N) (Q : ConwaySloane.Point n → ConwaySloane.Point n) (hm : Measurable Q)
+  (hr : ∀ᵐ (x : ConwaySloane.Point n) ∂MeasureTheory.volume.restrict (ConwaySloane.cube n), Q x ∈ X.sites) :
+  C n < ↑N ^ (2 / ↑n) * ∫ (x : ConwaySloane.Point n) in ConwaySloane.cube n, ConwaySloane.sqDist x (Q x)
+'ConwaySloane.Dim.through_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.complete_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+def ConwaySloane.Dim.Target : Prop :=
+(∀ (n : ℕ), 4 ≤ n → n ≤ 15 → FixedRateClaim n) ∧ Gap15
+def ConwaySloane.Dim.FixedRateClaim : ℕ → Prop :=
+fun n =>
+  (∀ (N : ℕ), 1 ≤ N → q n ≤ budget n N) ∧
+    C n < q n ∧ Filter.Tendsto (budget n) Filter.atTop (nhds (q n)) ∧ ConwaySloane.lowerBound n < ConwaySloane.G n
+def ConwaySloane.Dim.Gap15 : Prop :=
+(1 + 15e-10) * C 15 < q 15 ∧ 1.0189723212802320 < (1 + 15e-10) * C 15 ∧ 679314880853488e-16 < ConwaySloane.G 15
+ConwaySloane.Dim.conway_sloane_of_checks (p : PointwiseChecks) (d : FaceData) : Target
+structure ConwaySloane.Dim.PointwiseChecks : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.PointwiseChecks.upper5 : Beta.FiveScalars
+  ConwaySloane.Dim.PointwiseChecks.edge : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Beta.Positive n
+  ConwaySloane.Dim.PointwiseChecks.middle : ∀ (n : ℕ), 4 ≤ n → n ≤ 14 → Draft.Middle n
+  ConwaySloane.Dim.PointwiseChecks.last : Fifteen.PaperChecks
+constructor:
+  ConwaySloane.Dim.PointwiseChecks.mk (upper5 : Beta.FiveScalars) (edge : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Beta.Positive n)
+    (middle : ∀ (n : ℕ), 4 ≤ n → n ≤ 14 → Draft.Middle n) (last : Fifteen.PaperChecks) : PointwiseChecks
+structure ConwaySloane.Dim.FaceData : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.FaceData.small : ∀ (n : ℕ), 4 ≤ n → n ≤ 14 → LocalGeometry n
+  ConwaySloane.Dim.FaceData.last : Geometry15
+constructor:
+  ConwaySloane.Dim.FaceData.mk (small : ∀ (n : ℕ), 4 ≤ n → n ≤ 14 → LocalGeometry n) (last : Geometry15) : FaceData
+structure ConwaySloane.Dim.Fifteen.Remaining : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.Fifteen.Remaining.edge : ∀ (x : Sample 15 1),
+      Regular fifteenField 1 x → 1 < x.s ∨ (217 / 200) ^ 2 < x.y → 0 ≤ Fifteen.W x.y x.s
+  ConwaySloane.Dim.Fifteen.Remaining.higher : ∀ (i : ℕ),
+      0 < i →
+        i < 15 →
+          ∀ (x : Sample 15 (i + 1)),
+            Regular fifteenField (i + 1) x →
+              bulk fifteenField (i + 1) x ≤ Fifteen.G i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+constructor:
+  ConwaySloane.Dim.Fifteen.Remaining.mk
+    (edge : ∀ (x : Sample 15 1), Regular fifteenField 1 x → 1 < x.s ∨ (217 / 200) ^ 2 < x.y → 0 ≤ Fifteen.W x.y x.s)
+    (higher :
+      ∀ (i : ℕ),
+        0 < i →
+          i < 15 →
+            ∀ (x : Sample 15 (i + 1)),
+              Regular fifteenField (i + 1) x →
+                bulk fifteenField (i + 1) x ≤ Fifteen.G i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y) :
+    Fifteen.Remaining
+structure ConwaySloane.Dim.Faces.Atlas.Conditions {n : ℕ} {M : UnitMotif n} (A : Faces.Atlas M) (g : Fields n) : Prop
+number of parameters: 4
+fields:
+  ConwaySloane.Dim.Faces.Atlas.Conditions.projection : RawProjection M (A.μ 1)
+  ConwaySloane.Dim.Faces.Atlas.Conditions.constant : ∀ (i : ℕ), 1 ≤ i → i < n → A.PatchFormula (Faces.unit n) i
+  ConwaySloane.Dim.Faces.Atlas.Conditions.test : ∀ (i : ℕ), 1 ≤ i → i < n → A.PatchFormula g i
+constructor:
+  ConwaySloane.Dim.Faces.Atlas.Conditions.mk {n : ℕ} {M : UnitMotif n} {A : Faces.Atlas M} {g : Fields n}
+    (projection : RawProjection M (A.μ 1)) (constant : ∀ (i : ℕ), 1 ≤ i → i < n → A.PatchFormula (Faces.unit n) i)
+    (test : ∀ (i : ℕ), 1 ≤ i → i < n → A.PatchFormula g i) : A.Conditions g
+structure ConwaySloane.Dim.Faces.Atlas.PatchFormula {n : ℕ} {M : UnitMotif n} (A : Faces.Atlas M) (g : Fields n)
+  (i : ℕ) : Prop
+number of parameters: 5
+fields:
+  ConwaySloane.Dim.Faces.Atlas.PatchFormula.diff : ∀ T ∈ A.reps i,
+      ∀ (y : ℝ), 0 < y → y ∉ g.breaks i T → DifferentiableAt ℝ (g.value i T) y
+  ConwaySloane.Dim.Faces.Atlas.PatchFormula.finite : ∀ T ∈ A.reps i,
+      MeasureTheory.Integrable (bulk g i) (Faces.component M T)
+  ConwaySloane.Dim.Faces.Atlas.PatchFormula.traces : ∀ U ∈ A.reps (i + 1),
+      ∀ (v : Fin (i + 2)), MeasureTheory.Integrable (Faces.contribution g i v) (Faces.component M U)
+  ConwaySloane.Dim.Faces.Atlas.PatchFormula.gauss : ∀ T ∈ A.reps i, Faces.patchIntegral M g T = A.patchFlux g i T
+constructor:
+  ConwaySloane.Dim.Faces.Atlas.PatchFormula.mk {n : ℕ} {M : UnitMotif n} {A : Faces.Atlas M} {g : Fields n} {i : ℕ}
+    (diff : ∀ T ∈ A.reps i, ∀ (y : ℝ), 0 < y → y ∉ g.breaks i T → DifferentiableAt ℝ (g.value i T) y)
+    (finite : ∀ T ∈ A.reps i, MeasureTheory.Integrable (bulk g i) (Faces.component M T))
+    (traces :
+      ∀ U ∈ A.reps (i + 1),
+        ∀ (v : Fin (i + 2)), MeasureTheory.Integrable (Faces.contribution g i v) (Faces.component M U))
+    (gauss : ∀ T ∈ A.reps i, Faces.patchIntegral M g T = A.patchFlux g i T) : A.PatchFormula g i
+ConwaySloane.Dim.Span.all_eight :
+  Span.Valid Span.gram3Endpoint 79 ∧
+    Span.Valid Span.gram3Radius 79 ∧
+      Span.Valid Span.gram3Upper 81 ∧
+        Span.Valid Span.gram4Endpoint 111 ∧
+          Span.Valid Span.gram4Radius 111 ∧
+            Span.Valid Span.gram4Upper 113 ∧
+              Span.Valid Span.gram5Lower 53 ∧
+                Span.Valid Span.gram5Upper 55 ∧
+                  Span.gram3Endpoint.t.length + Span.gram3Radius.t.length + Span.gram3Upper.t.length +
+                              Span.gram4Endpoint.t.length +
+                            Span.gram4Radius.t.length +
+                          Span.gram4Upper.t.length +
+                        Span.gram5Lower.t.length +
+                      Span.gram5Upper.t.length =
+                    682
+structure ConwaySloane.Dim.Beta.FiveScalars : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.Beta.FiveScalars.exponent_nonneg : 0 ≤ Draft.exponent 5
+  ConwaySloane.Dim.Beta.FiveScalars.value_pos : 0 < Beta.Five.phi
+  ConwaySloane.Dim.Beta.FiveScalars.slope_pos : 0 < deriv (potential 5) (Draft.a 5)
+  ConwaySloane.Dim.Beta.FiveScalars.left : 0.45 ≤ Beta.Five.constant
+  ConwaySloane.Dim.Beta.FiveScalars.right : 0.45 ≤
+      Beta.Five.lead * Draft.a 5 ^ 2 + Beta.Five.linear * Draft.a 5 + Beta.Five.constant
+  ConwaySloane.Dim.Beta.FiveScalars.vertex : Beta.Five.lead ≤ 0 ∨
+      0 ≤ Beta.Five.linear ∨
+        2 * Beta.Five.lead * Draft.a 5 + Beta.Five.linear ≤ 0 ∨
+          Beta.Five.linear ^ 2 ≤ 4 * Beta.Five.lead * (Beta.Five.constant - 0.45)
+constructor:
+  ConwaySloane.Dim.Beta.FiveScalars.mk (exponent_nonneg : 0 ≤ Draft.exponent 5) (value_pos : 0 < Beta.Five.phi)
+    (slope_pos : 0 < deriv (potential 5) (Draft.a 5)) (left : 0.45 ≤ Beta.Five.constant)
+    (right : 0.45 ≤ Beta.Five.lead * Draft.a 5 ^ 2 + Beta.Five.linear * Draft.a 5 + Beta.Five.constant)
+    (vertex :
+      Beta.Five.lead ≤ 0 ∨
+        0 ≤ Beta.Five.linear ∨
+          2 * Beta.Five.lead * Draft.a 5 + Beta.Five.linear ≤ 0 ∨
+            Beta.Five.linear ^ 2 ≤ 4 * Beta.Five.lead * (Beta.Five.constant - 0.45)) :
+    Beta.FiveScalars
+def ConwaySloane.Dim.Beta.Positive : ℕ → Prop :=
+fun n => ∀ (y s : ℝ), 0 < s → s ≤ y → y ≠ Draft.a n → s ≠ 1 ∨ Draft.a n < y → 0 < Draft.first n y s
+def ConwaySloane.Dim.Draft.Middle : ℕ → Prop :=
+fun n =>
+  ∀ (i : ℕ),
+    0 < i →
+      i < n →
+        ∀ (x : Sample n (i + 1)),
+          Regular (Draft.fields n) (i + 1) x →
+            (n = 4 → x.y ≤ 1.65) →
+              bulk (Draft.fields n) (i + 1) x ≤ Draft.value n i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+structure ConwaySloane.Dim.Fifteen.PaperChecks : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.Fifteen.PaperChecks.orbit : Fifteen.OrbitChecks
+  ConwaySloane.Dim.Fifteen.PaperChecks.approx : Fifteen.ApproximationChecks
+  ConwaySloane.Dim.Fifteen.PaperChecks.edge : ∀ (x : Sample 15 1),
+      Regular fifteenField 1 x → 1 < x.s ∨ (217 / 200) ^ 2 < x.y → 0 ≤ Fifteen.W x.y x.s
+  ConwaySloane.Dim.Fifteen.PaperChecks.outer : ∀ (i : ℕ),
+      0 < i →
+        i < 15 →
+          i = 1 ∨ 5 ≤ i →
+            ∀ (x : Sample 15 (i + 1)),
+              Regular fifteenField (i + 1) x →
+                bulk fifteenField (i + 1) x ≤ Fifteen.G i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+constructor:
+  ConwaySloane.Dim.Fifteen.PaperChecks.mk (orbit : Fifteen.OrbitChecks) (approx : Fifteen.ApproximationChecks)
+    (edge : ∀ (x : Sample 15 1), Regular fifteenField 1 x → 1 < x.s ∨ (217 / 200) ^ 2 < x.y → 0 ≤ Fifteen.W x.y x.s)
+    (outer :
+      ∀ (i : ℕ),
+        0 < i →
+          i < 15 →
+            i = 1 ∨ 5 ≤ i →
+              ∀ (x : Sample 15 (i + 1)),
+                Regular fifteenField (i + 1) x →
+                  bulk fifteenField (i + 1) x ≤ Fifteen.G i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y) :
+    Fifteen.PaperChecks
+structure ConwaySloane.Dim.Fifteen.OrbitChecks : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.Fifteen.OrbitChecks.end3 : Fifteen.LowerEvaluation 2 Span.gram3Endpoint 79 false
+  ConwaySloane.Dim.Fifteen.OrbitChecks.rad3 : Fifteen.LowerEvaluation 2 Span.gram3Radius 79 true
+  ConwaySloane.Dim.Fifteen.OrbitChecks.up3 : Fifteen.UpperEvaluation 2 Span.gram3Upper 81
+  ConwaySloane.Dim.Fifteen.OrbitChecks.end4 : Fifteen.LowerEvaluation 3 Span.gram4Endpoint 111 false
+  ConwaySloane.Dim.Fifteen.OrbitChecks.rad4 : Fifteen.LowerEvaluation 3 Span.gram4Radius 111 true
+  ConwaySloane.Dim.Fifteen.OrbitChecks.up4 : Fifteen.UpperEvaluation 3 Span.gram4Upper 113
+  ConwaySloane.Dim.Fifteen.OrbitChecks.end5 : Fifteen.LowerEvaluation 4 Span.gram5Lower 53 false
+  ConwaySloane.Dim.Fifteen.OrbitChecks.up5 : Fifteen.UpperEvaluation 4 Span.gram5Upper 55
+constructor:
+  ConwaySloane.Dim.Fifteen.OrbitChecks.mk (end3 : Fifteen.LowerEvaluation 2 Span.gram3Endpoint 79 false)
+    (rad3 : Fifteen.LowerEvaluation 2 Span.gram3Radius 79 true) (up3 : Fifteen.UpperEvaluation 2 Span.gram3Upper 81)
+    (end4 : Fifteen.LowerEvaluation 3 Span.gram4Endpoint 111 false)
+    (rad4 : Fifteen.LowerEvaluation 3 Span.gram4Radius 111 true) (up4 : Fifteen.UpperEvaluation 3 Span.gram4Upper 113)
+    (end5 : Fifteen.LowerEvaluation 4 Span.gram5Lower 53 false) (up5 : Fifteen.UpperEvaluation 4 Span.gram5Upper 55) :
+    Fifteen.OrbitChecks
+structure ConwaySloane.Dim.Fifteen.ApproximationChecks : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.Fifteen.ApproximationChecks.lower : ∀ (i : ℕ),
+      2 ≤ i →
+        i ≤ 4 →
+          ∀ (x : Sample 15 (i + 1)),
+            Regular fifteenField (i + 1) x →
+              x.y ≤ Fifteen.b → Fifteen.lowerHat x (x.y / Fifteen.b) ≤ ConwaySloane.Dim.residual fifteenField (i + 1) x
+  ConwaySloane.Dim.Fifteen.ApproximationChecks.upper : ∀ (i : ℕ),
+      2 ≤ i →
+        i ≤ 4 →
+          ∀ (x : Sample 15 (i + 1)),
+            Regular fifteenField (i + 1) x →
+              Fifteen.b < x.y →
+                Fifteen.upperHat x - 1e-6 ≤
+                  (x.y / Fifteen.b) ^ Fifteen.d * ConwaySloane.Dim.residual fifteenField (i + 1) x
+constructor:
+  ConwaySloane.Dim.Fifteen.ApproximationChecks.mk
+    (lower :
+      ∀ (i : ℕ),
+        2 ≤ i →
+          i ≤ 4 →
+            ∀ (x : Sample 15 (i + 1)),
+              Regular fifteenField (i + 1) x →
+                x.y ≤ Fifteen.b →
+                  Fifteen.lowerHat x (x.y / Fifteen.b) ≤ ConwaySloane.Dim.residual fifteenField (i + 1) x)
+    (upper :
+      ∀ (i : ℕ),
+        2 ≤ i →
+          i ≤ 4 →
+            ∀ (x : Sample 15 (i + 1)),
+              Regular fifteenField (i + 1) x →
+                Fifteen.b < x.y →
+                  Fifteen.upperHat x - 1e-6 ≤
+                    (x.y / Fifteen.b) ^ Fifteen.d * ConwaySloane.Dim.residual fifteenField (i + 1) x) :
+    Fifteen.ApproximationChecks
+def ConwaySloane.Dim.Span.Evaluates : Span.System → ℕ → ℝ → Prop :=
+fun s n value => ∃ L c, 0 < c ∧ L (s.target n) = c * value ∧ ∀ (j : Fin n), 0 ≤ L (s.column j)
+def ConwaySloane.Dim.LocalGeometry : ℕ → Prop :=
+fun n => ∀ (M : UnitMotif n), Simplicial M → ∃ A, A.Conditions (Draft.fields n) ∧ CoversEdges M (A.reps 1)
+def ConwaySloane.Dim.Geometry15 : Prop :=
+∀ (M : UnitMotif 15), Simplicial M → ∃ A, A.Conditions fifteenField
+def ConwaySloane.Dim.RawProjection : {n : ℕ} → UnitMotif n → MeasureTheory.Measure (Sample n 1) → Prop :=
+fun {n} M μ =>
+  MeasureTheory.Measure.map (fun x => (x.y, x.s)) (μ.withDensity fun x => ENNReal.ofReal (x.y ^ (-(↑n / 2)))) =
+    ENNReal.ofReal (V n / scale M ^ n) •
+      ∑ i, MeasureTheory.Measure.map (Tested.directionPair M i) (Weighted.sphereLaw n)
+structure ConwaySloane.Dim.FromSix : Prop
+number of parameters: 0
+fields:
+  ConwaySloane.Dim.FromSix.edge : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Beta.Positive n
+  ConwaySloane.Dim.FromSix.middle : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Draft.Middle n
+  ConwaySloane.Dim.FromSix.last : Fifteen.PaperChecks
+constructor:
+  ConwaySloane.Dim.FromSix.mk (edge : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Beta.Positive n)
+    (middle : ∀ (n : ℕ), 6 ≤ n → n ≤ 14 → Draft.Middle n) (last : Fifteen.PaperChecks) : FromSix
+ConwaySloane.Dim.four : FixedRateClaim 4
+ConwaySloane.Dim.five : FixedRateClaim 5
+ConwaySloane.Dim.four_budget (N : ℕ) (hN : 1 ≤ N) : C 4 < q 4 ∧ q 4 ≤ budget 4 N
+ConwaySloane.Dim.five_budget (N : ℕ) (hN : 1 ≤ N) : C 5 < q 5 ∧ q 5 ≤ budget 5 N
+ConwaySloane.Dim.conway_sloane_four : ConwaySloane.lowerBound 4 < ConwaySloane.G 4
+ConwaySloane.Dim.conway_sloane_five : ConwaySloane.lowerBound 5 < ConwaySloane.G 5
+ConwaySloane.Dim.face_data : FaceData
+ConwaySloane.Dim.local_geometry {n : ℕ} (hn : 4 ≤ n) : LocalGeometry n
+ConwaySloane.Dim.geometry15 : Geometry15
+ConwaySloane.Dim.of_six (h : FromSix) : Target
+ConwaySloane.Dim.through_five {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 5) : FixedRateClaim n
+ConwaySloane.Dim.Chamber.J_four : Four.J 3 0 (8 / 5) = B 4
+ConwaySloane.Dim.Four.all_signs : Signs (Draft.fields 4)
+ConwaySloane.Dim.Four.middle : Draft.Middle 4
+ConwaySloane.Dim.Faces.Atlas.Represents.rawProjection {n : ℕ} {M : UnitMotif n} {A : Faces.Atlas M} (h : A.Represents)
+  (hn : 0 < n) : RawProjection M (A.μ 1)
+ConwaySloane.Dim.Faces.Atlas.Represents.conditions {n : ℕ} {M : UnitMotif n} {A : Faces.Atlas M} {g : Fields n}
+  (h : A.Represents) (hn : 0 < n) (hm : Simplicial M) (hg : FieldRegular g) (hv : Faces.Invariant g) : A.Conditions g
+ConwaySloane.Dim.Cone.normalization {n : ℕ} (hn : 0 < n) : Inverse.J n (n - 1) 0 (Draft.a n) = B n
+ConwaySloane.Dim.Cone.motion_law {n : ℕ} (hn : 0 < n) : Cone.Law n
+ConwaySloane.Dim.Cone.Motion.step {m : ℕ} {v : ℝ → ℝ} (hm : 0 < m) (h : Cone.Motion.PDE m v) :
+  Cone.Motion.PDE (m + 2) fun u => Cone.rate m u * Cone.Gc m u 0
+ConwaySloane.Dim.Inverse.terminal {n : ℕ} (hn : 0 < n) (hJ : Inverse.J n (n - 1) 0 (Draft.a n) = B n) :
+  Draft.P n (n - 1) (Draft.a n) = 0 ∧
+    Draft.H n (n - 1) (Draft.a n) + Draft.a n * deriv (Draft.P n (n - 1)) (Draft.a n) = 0
+ConwaySloane.Dim.Inverse.terminal_sign {n : ℕ} (hn : 5 ≤ n) (hJ : Inverse.J n (n - 1) 0 (Draft.a n) = B n)
+  (hH : Draft.H n (n - 1) (Draft.a n) ≤ 0) (x : Sample n n) (hx : Regular (Draft.fields n) n x) :
+  0 ≤ ConwaySloane.Dim.residual (Draft.fields n) n x
+ConwaySloane.Dim.Inverse.terminal_fifteen (hJ : Inverse.J 15 14 0 (Draft.a 15) = B 15)
+  (hH : Draft.H 15 14 (Draft.a 15) ≤ 0) (x : Sample 15 15) (hx : Regular fifteenField 15 x) :
+  0 ≤ ConwaySloane.Dim.residual fifteenField 15 x
+ConwaySloane.Dim.Panel.bounds {i h n : ℕ} (hn : 5 ≤ n) (hu : n ≤ 15) (hi : i < n) (hh : h ≤ 2) {y : ℝ}
+  (hy : y ∈ Set.Icc 1 2) :
+  Weighted.eval (Panel.row n i h) (2 - y) ≤ ↑Panel.den * Inverse.J n i h y ∧
+    ↑Panel.den * Inverse.J n i h y ≤ Weighted.eval (Panel.row n i h) (2 - y) + ↑(Panel.err i)
+ConwaySloane.Dim.Panel.width {i : ℕ} (hi : i < 15) : ↑(Panel.err i) / ↑Panel.den ≤ 15 / 10 ^ 20
+ConwaySloane.Dim.Draft.mono_A {n i : ℕ} {y z : ℝ} (hi : 2 ≤ i) (hin : i < n) (hy : 0 < y) (hyz : y ≤ z) :
+  2 / (↑n - ↑i) * Draft.Tphi n i z - Draft.H n (i - 1) z / (↑i * (↑i - 1) / (↑i + 1)) ≤
+    2 / (↑n - ↑i) * Draft.Tphi n i y - Draft.H n (i - 1) y / (↑i * (↑i - 1) / (↑i + 1))
+ConwaySloane.Dim.Beta.capacity {n : ℕ} (hn : 12 ≤ n) (hu : n ≤ 14) {y : ℝ} (hy : 0 < y) (hb : y ≤ Draft.a n) :
+  ((Draft.a n / y) ^ (↑n / 2) * deriv (Draft.H n 1) (Draft.a n) * if n = 14 then 1 + (1 - y / Draft.a n) / 14 else 1) ≤
+    deriv (Draft.H n 1) y
+ConwaySloane.Dim.Five.middle (hnorm : Inverse.J 5 4 0 (Draft.a 5) = B 5) : Draft.Middle 5
+ConwaySloane.Dim.five_scalars : Beta.FiveScalars
+ConwaySloane.Dim.five_middle : Draft.Middle 5
+ConwaySloane.Dim.Beta.edges {n : ℕ} (hn : 6 ≤ n) (hu : n ≤ 14) : Draft.EdgeConditions n
+ConwaySloane.Dim.Quad.hasShape {n i : ℕ} (hi : 2 ≤ i) (x : Sample n i) : Quad.HasShape n i x.s x.e (Quad.variance x)
+ConwaySloane.Dim.Quad.Large.shape {n i : ℕ} (hi : 1 ≤ i) (x : Sample n (i + 1)) :
+  ∃ τ,
+    0 ≤ τ ∧
+      4 * (↑i + 2) * (↑i + 3) * x.e * τ + 2 * (↑i + 1) / ↑i * (τ - 2 * x.s) ^ 2 ≤
+        4 * (↑i + 2) * (↑i + 1) * ((↑i + 2) ^ 2 + 3 * (↑i + 2) - 2) * Quad.variance x
+ConwaySloane.Dim.Quad.cutoff {n i : ℕ} (hn : 6 ≤ n) (hu : n ≤ 10) (hi : 2 ≤ i) (hin : i < n) : Quad.Cutoff n i
+ConwaySloane.Dim.Quad.middle {n : ℕ} (hn : 6 ≤ n) (hu : n ≤ 10) (hnorm : Inverse.J n (n - 1) 0 (Draft.a n) = B n) :
+  Draft.Middle n
+ConwaySloane.Dim.Draft.BigMono.lower {n i : ℕ} {s e r y : ℝ} (hn : 11 ≤ n) (hu : n ≤ 15) (hi : 0 < i) (hin : i + 1 < n)
+  (hs : 0 ≤ s) (he : 0 ≤ e) (hr : r = Draft.a (i + 1) * s + e) (hy : 0 < y) (hry : r ≤ y) (hyb : y ≤ Draft.a n) :
+  e * (2 / (↑n - ↑(i + 1)) * Draft.Tphi n (i + 1) (Draft.a n) - Draft.H n i (Draft.a n) / ((↑i + 1) * ↑i / (↑i + 2))) +
+      2 / (↑n - ↑(i + 1)) * (s - 1) * (r - Draft.a (i + 1)) * deriv (Draft.H n (i + 1)) (Draft.a n) ≤
+    e * (2 / (↑n - ↑(i + 1)) * Draft.Tphi n (i + 1) y - Draft.H n i y / ((↑i + 1) * ↑i / (↑i + 2))) +
+      2 / (↑n - ↑(i + 1)) * (s - 1) * (r - Draft.a (i + 1)) * deriv (Draft.H n (i + 1)) y
+ConwaySloane.Dim.Fifteen.paper_edge (x : Sample 15 1) (hx : Regular fifteenField 1 x) :
+  1 < x.s ∨ (217 / 200) ^ 2 < x.y → 0 ≤ Fifteen.W x.y x.s
+ConwaySloane.Dim.Fifteen.approx : Fifteen.ApproximationChecks
+ConwaySloane.Dim.through_ten {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 10) : FixedRateClaim n
+ConwaySloane.Dim.conway_sloane_four_to_ten {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 10) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n
+ConwaySloane.Dim.all_budgets_four_to_ten {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 10) (N : ℕ) (hN : 1 ≤ N) :
+  C n < q n ∧ q n ≤ budget n N
+ConwaySloane.Dim.six : FixedRateClaim 6
+ConwaySloane.Dim.seven : FixedRateClaim 7
+ConwaySloane.Dim.eight : FixedRateClaim 8
+ConwaySloane.Dim.nine : FixedRateClaim 9
+ConwaySloane.Dim.ten : FixedRateClaim 10
+ConwaySloane.Dim.of_eleven (hm : ∀ (n : ℕ), 11 ≤ n → n ≤ 14 → Draft.Middle n) (h : Fifteen.PaperChecks) : Target
+ConwaySloane.Dim.Draft.Triangle14.strong {y : ℝ} (hy : 0 < y) (hyb : y ≤ Draft.a 14) :
+  deriv (Draft.H 14 2) (Draft.a 14) + 19.094 * (63 / 10 * (1 - y / Draft.a 14) + 22 * (1 - y / Draft.a 14) ^ 2) ≤
+    deriv (Draft.H 14 2) y
+ConwaySloane.Dim.Fifteen.outer (i : ℕ) (hi : 5 ≤ i) (hin : i < 15) (x : Sample 15 (i + 1))
+  (hx : Regular fifteenField (i + 1) x) :
+  bulk fifteenField (i + 1) x ≤ Fifteen.G i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.Quad.Large.side_all {n i : ℕ} (hn : 11 ≤ n) (hu : n ≤ 14) (hi : 4 ≤ i) (hi' : 13 ≤ n → 5 ≤ i)
+  (hin : i < n) : Quad.Large.Side n i
+ConwaySloane.Dim.Quad.Large.middle {n i : ℕ} (hn : 11 ≤ n) (hu : n ≤ 14)
+  (hnorm : Inverse.J n (n - 1) 0 (Draft.a n) = B n) (hi : 4 ≤ i + 1) (hi' : 13 ≤ n → 5 ≤ i + 1) (hin : i < n)
+  (x : Sample n (i + 1)) (hx : Regular (Draft.fields n) (i + 1) x) :
+  bulk (Draft.fields n) (i + 1) x ≤ Draft.value n i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.of_low_faces {n : ℕ} (hn : 11 ≤ n) (hu : n ≤ 14) (h : LowFaces n) : FixedRateClaim n
+ConwaySloane.Dim.of_remaining_faces (h : ∀ (n : ℕ), 11 ≤ n → n ≤ 14 → LowFaces n) (ht : Fifteen.TriangleSign)
+  (ho : Fifteen.OrbitChecks) : Target
+ConwaySloane.Dim.Mixed.tetra_middle {n : ℕ} (hn : n = 11 ∨ n = 12) (x : Sample n 3)
+  (hx : Regular (Draft.fields n) 3 x) :
+  bulk (Draft.fields n) 3 x ≤ Draft.value n 2 (x.s - x.e / ((2 + 1) * 2 / (2 + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.CubicTri.triangle {n : ℕ} (hn : 11 ≤ n) (hu : n ≤ 13) (x : Sample n 2)
+  (hx : Regular (Draft.fields n) 2 x) :
+  bulk (Draft.fields n) 2 x ≤ Draft.value n 1 (x.s - x.e / ((1 + 1) * 1 / (1 + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.Fifteen.triangle (x : Sample 15 2) (hx : Regular fifteenField 2 x) :
+  bulk fifteenField 2 x ≤ Fifteen.G 1 (x.s - x.e / ((1 + 1) * 1 / (1 + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.through_twelve {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 12) : FixedRateClaim n
+ConwaySloane.Dim.conway_sloane_four_to_twelve {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 12) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n
+ConwaySloane.Dim.all_budgets_four_to_twelve {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 12) (N : ℕ) (hN : 1 ≤ N) :
+  C n < q n ∧ q n ≤ budget n N
+ConwaySloane.Dim.eleven : FixedRateClaim 11
+ConwaySloane.Dim.twelve : FixedRateClaim 12
+ConwaySloane.Dim.CubicTri.triangle14 (x : Sample 14 2) (hx : Regular (Draft.fields 14) 2 x) :
+  bulk (Draft.fields 14) 2 x ≤ Draft.value 14 1 (x.s - x.e / ((1 + 1) * 1 / (1 + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.OrbitPoly.middle {n i : ℕ} (hn : n = 13 ∨ n = 14) (hi : 2 ≤ i) (hi' : i ≤ 3) (x : Sample n (i + 1))
+  (hx : Regular (Draft.fields n) (i + 1) x)
+  (hL :
+    x.y < Draft.a n →
+      0 ≤ OrbitPoly.eval (OrbitPoly.assign x 1 (Equiv.refl (Fin (i + 1 + 1)))) (OrbitPoly.goal n (i + 1) 0))
+  (hH :
+    Draft.a n < x.y →
+      0 ≤
+        OrbitPoly.eval (OrbitPoly.assign x (Draft.a n / x.y) (Equiv.refl (Fin (i + 1 + 1))))
+          (OrbitPoly.goal n (i + 1) 1))
+  (hE :
+    n = 14 →
+      i = 2 →
+        x.y < Draft.a n →
+          0 ≤ OrbitPoly.eval (OrbitPoly.assign x 1 (Equiv.refl (Fin (i + 1 + 1)))) (OrbitPoly.goal n (i + 1) 2)) :
+  bulk (Draft.fields n) (i + 1) x ≤ Draft.value n i (x.s - x.e / ((↑i + 1) * ↑i / (↑i + 2))) (Mhat x.T) x.y
+ConwaySloane.Dim.OrbitPoly.perm_avg {n i : ℕ} (x : Sample n i) (z : ℝ) (g : List ℕ)
+  (hg : OrbitPoly.permOK (i + 1) g = true) (m : OrbitPoly.Mon) :
+  ∑ σ, OrbitPoly.mono (OrbitPoly.assign x z σ) (OrbitPoly.permMon (i + 1) g m) =
+    ∑ σ, OrbitPoly.mono (OrbitPoly.assign x z σ) m
+ConwaySloane.Dim.OrbitPoly.generator_nonneg {n i : ℕ} (x : Sample n i) {z : ℝ} (hz : 0 ≤ z)
+  (σ : Equiv.Perm (Fin (i + 1))) (hi : 0 < i) (mode : ℕ) (data : List OrbitPoly.P) :
+  0 ≤ OrbitPoly.eval (OrbitPoly.assign x z σ) (OrbitPoly.generator (i + 1) mode data)
+ConwaySloane.Dim.no_regular_chain.{u_3} {n : ℕ} (hn : 3 ≤ n) {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = n) (r : Fin (n - 1) → E) (x : ℕ → E)
+  (hr : ∀ (i j : Fin (n - 1)), i ≠ j → ‖r i - r j‖ = 2) (hx : ∀ i ≤ 5, ∀ (j : Fin (n - 1)), ‖x i - r j‖ = 2)
+  (he : ∀ i < 5, ‖x i - x (i + 1)‖ = 2) (hdiff : ∀ i < 4, x i ≠ x (i + 2)) (hsep : x 0 ≠ x 5 → 2 ≤ ‖x 0 - x 5‖) : False
+ConwaySloane.Dim.OrbitPoly.Row.nonneg {n i : ℕ} {z : ℝ} (x : Sample n (i + 1)) (hi : 0 < i) (hz : 0 ≤ z)
+  (σ : Equiv.Perm (Fin (i + 2))) (b : ℚ) (hr : z * x.r ≤ ↑b) (r : OrbitPoly.Row) :
+  0 ≤ OrbitPoly.eval (OrbitPoly.assign x z σ) (OrbitPoly.Row.poly (i + 2) b r)
+ConwaySloane.Dim.OrbitPoly.weighted_nonneg {n i : ℕ} (x : Sample n (i + 1)) (hi : 0 < i) {z : ℝ} (hz : 0 ≤ z) (b : ℚ)
+  (hr : z * x.r ≤ ↑b) (rows : List (ℚ × OrbitPoly.Row)) (hw : (rows.all fun r => decide (0 ≤ r.1)) = true) :
+  0 ≤ OrbitPoly.avg x z (OrbitPoly.weighted (i + 2) b rows)
+ConwaySloane.Dim.OrbitPoly.avg_certificate {n i : ℕ} (x : Sample n i) (z : ℝ) (b : ℚ) (rows : List (ℚ × OrbitPoly.Row))
+  (p : OrbitPoly.P) (hc : OrbitPoly.residual (i + 1) b rows p = []) :
+  OrbitPoly.avg x z p = OrbitPoly.avg x z (OrbitPoly.weighted (i + 1) b rows)
+ConwaySloane.Dim.OrbitPoly.check_sound {n i : ℕ} (x : Sample n (i + 1)) (hi : 0 < i) {z : ℝ} (hz : 0 ≤ z) (b : ℚ)
+  (hr : z * x.r ≤ ↑b) (rows : List (ℚ × OrbitPoly.Row)) (p : OrbitPoly.P)
+  (hp :
+    ∀ (σ : Equiv.Perm (Fin (i + 1 + 1))),
+      OrbitPoly.eval (OrbitPoly.assign x z σ) p =
+        OrbitPoly.eval (OrbitPoly.assign x z (Equiv.refl (Fin (i + 1 + 1)))) p)
+  (hc : OrbitPoly.check (i + 2) b rows p = true) :
+  0 ≤ OrbitPoly.eval (OrbitPoly.assign x z (Equiv.refl (Fin (i + 1 + 1)))) p
+ConwaySloane.Dim.OrbitPoly.checked_face {n i : ℕ} (hn : n = 13 ∨ n = 14) (hi : 2 ≤ i) (hi' : i ≤ 3) {b : ℚ}
+  (hb : Draft.a n = ↑b) (hL : ∃ rows, OrbitPoly.check (i + 2) b rows (OrbitPoly.goal n (i + 1) 0) = true)
+  (hH : ∃ rows, OrbitPoly.check (i + 2) b rows (OrbitPoly.goal n (i + 1) 1) = true)
+  (hE : n = 14 → i = 2 → ∃ rows, OrbitPoly.check (i + 2) b rows (OrbitPoly.goal n (i + 1) 2) = true) : FaceSign n i
+ConwaySloane.Dim.OrbitPoly.eval_lowerTarget {i : ℕ} (hi : 2 ≤ i) (hu : i ≤ 4) (x : Sample 15 (i + 1))
+  (σ : Equiv.Perm (Fin (i + 2))) (rad : Bool) :
+  OrbitPoly.eval (OrbitPoly.assign x 1 σ) (OrbitPoly.lowerTarget (i + 2) rad) =
+    Fifteen.lowerHat x (if rad = true then x.r / Fifteen.b else 1) - Fifteen.price x
+ConwaySloane.Dim.OrbitPoly.eval_upperTarget {i : ℕ} (hi : 2 ≤ i) (hu : i ≤ 4) (x : Sample 15 (i + 1))
+  (σ : Equiv.Perm (Fin (i + 2))) :
+  OrbitPoly.eval (OrbitPoly.assign x (Fifteen.b / x.y) σ) (OrbitPoly.upperTarget (i + 2)) = Fifteen.upperHat x - 11e-6
+ConwaySloane.Dim.Fifteen.result (h : Fifteen.VerifiedTargets) : FixedRateClaim 15 ∧ Gap15
+ConwaySloane.Dim.OrbitPoly.test_13_3_0 : OrbitPoly.check 4 (26 / 14) OrbitPoly.sys_13_3_0 (OrbitPoly.goal 13 3 0) = true
+ConwaySloane.Dim.OrbitPoly.test_13_3_1 : OrbitPoly.check 4 (26 / 14) OrbitPoly.sys_13_3_1 (OrbitPoly.goal 13 3 1) = true
+ConwaySloane.Dim.OrbitPoly.test_13_4_0 : OrbitPoly.check 5 (26 / 14) OrbitPoly.sys_13_4_0 (OrbitPoly.goal 13 4 0) = true
+ConwaySloane.Dim.OrbitPoly.test_13_4_1 : OrbitPoly.check 5 (26 / 14) OrbitPoly.sys_13_4_1 (OrbitPoly.goal 13 4 1) = true
+ConwaySloane.Dim.OrbitPoly.test_14_3_0 : OrbitPoly.check 4 (28 / 15) OrbitPoly.sys_14_3_0 (OrbitPoly.goal 14 3 0) = true
+ConwaySloane.Dim.OrbitPoly.test_14_3_1 : OrbitPoly.check 4 (28 / 15) OrbitPoly.sys_14_3_1 (OrbitPoly.goal 14 3 1) = true
+ConwaySloane.Dim.OrbitPoly.test_14_3_2 : OrbitPoly.check 4 (28 / 15) OrbitPoly.sys_14_3_2 (OrbitPoly.goal 14 3 2) = true
+ConwaySloane.Dim.OrbitPoly.test_14_4_0 : OrbitPoly.check 5 (28 / 15) OrbitPoly.sys_14_4_0 (OrbitPoly.goal 14 4 0) = true
+ConwaySloane.Dim.OrbitPoly.test_14_4_1 : OrbitPoly.check 5 (28 / 15) OrbitPoly.sys_14_4_1 (OrbitPoly.goal 14 4 1) = true
+ConwaySloane.Dim.OrbitPoly.test_15_3_0 :
+  OrbitPoly.check 4 (30 / 16) OrbitPoly.sys_15_3_0 (OrbitPoly.lowerTarget 4 false) = true
+ConwaySloane.Dim.OrbitPoly.test_15_3_1 :
+  OrbitPoly.check 4 (30 / 16) OrbitPoly.sys_15_3_1 (OrbitPoly.upperTarget 4) = true
+ConwaySloane.Dim.OrbitPoly.test_15_3_2 :
+  OrbitPoly.check 4 (30 / 16) OrbitPoly.sys_15_3_2 (OrbitPoly.lowerTarget 4 true) = true
+ConwaySloane.Dim.OrbitPoly.test_15_4_0 :
+  OrbitPoly.check 5 (30 / 16) OrbitPoly.sys_15_4_0 (OrbitPoly.lowerTarget 5 false) = true
+ConwaySloane.Dim.OrbitPoly.test_15_4_1 :
+  OrbitPoly.check 5 (30 / 16) OrbitPoly.sys_15_4_1 (OrbitPoly.upperTarget 5) = true
+ConwaySloane.Dim.OrbitPoly.test_15_4_2 :
+  OrbitPoly.check 5 (30 / 16) OrbitPoly.sys_15_4_2 (OrbitPoly.lowerTarget 5 true) = true
+ConwaySloane.Dim.OrbitPoly.test_15_5_0 :
+  OrbitPoly.check 6 (30 / 16) OrbitPoly.sys_15_5_0 (OrbitPoly.lowerTarget 6 false) = true
+ConwaySloane.Dim.OrbitPoly.test_15_5_1 :
+  OrbitPoly.check 6 (30 / 16) OrbitPoly.sys_15_5_1 (OrbitPoly.upperTarget 6) = true
+ConwaySloane.Dim.thirteen : FixedRateClaim 13
+ConwaySloane.Dim.fourteen : FixedRateClaim 14
+ConwaySloane.Dim.through_fourteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 14) : FixedRateClaim n
+ConwaySloane.Dim.conway_sloane_four_to_fourteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 14) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n
+ConwaySloane.Dim.Fifteen.targets : Fifteen.VerifiedTargets
+ConwaySloane.Dim.Fifteen.margin : (1 + 1501e-12) * C 15 ≤ q 15
+ConwaySloane.Dim.Fifteen.complete : FixedRateClaim 15 ∧ Gap15
+ConwaySloane.Dim.fifteen_fixed : FixedRateClaim 15
+ConwaySloane.Dim.gap_fifteen : Gap15
+ConwaySloane.Dim.through_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) : FixedRateClaim n
+ConwaySloane.Dim.conway_sloane_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n
+ConwaySloane.Dim.all_budgets_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) (N : ℕ) (hN : 1 ≤ N) :
+  C n < q n ∧ q n ≤ budget n N
+ConwaySloane.Dim.limit_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) :
+  Filter.Tendsto (budget n) Filter.atTop (nhds (q n)) ∧ C n < q n
+ConwaySloane.Dim.codebooks_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) (X : ConwaySloane.Codebook n) :
+  ConwaySloane.lowerBound n < ConwaySloane.G n ∧ ConwaySloane.G n ≤ ConwaySloane.nsm X
+ConwaySloane.Dim.assignments_four_to_fifteen {n : ℕ} (hn : 4 ≤ n) (hu : n ≤ 15) {N : ℕ} (X : ConwaySloane.Codebook n)
+  (hc : X.sites.card ≤ N) (Q : ConwaySloane.Point n → ConwaySloane.Point n) (hm : Measurable Q)
+  (hr : ∀ᵐ (x : ConwaySloane.Point n) ∂MeasureTheory.volume.restrict (ConwaySloane.cube n), Q x ∈ X.sites) :
+  C n < ↑N ^ (2 / ↑n) * ∫ (x : ConwaySloane.Point n) in ConwaySloane.cube n, ConwaySloane.sqDist x (Q x)
+ConwaySloane.Dim.complete_target : Target
+'ConwaySloane.Dim.q_eq_iInf_simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.sphereBound_le_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.tendsto_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.benchmark_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Bench.benchmark15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.benchmark4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Four.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Four.scalar_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.short_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Weighted.ce_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Weighted.Laguerre.fourier_laguerre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Weighted.single_integral_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Weighted.lemma62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.no_limit_set_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Transfer.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.strict_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.margin15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.main_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.four_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.fifteen_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.single_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Faces.Atlas.Conditions.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.area_of_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.FixedRateClaim.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Moments.simplex_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.conway_sloane_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Span.all_eight' depends on axioms: [propext, Classical.choice]
+'ConwaySloane.Dim.Span.Valid.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Span.Valid.nonneg_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.affine_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.four_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.first_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.five_of_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Gram.gram_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Gram.G_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Gram.W_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Gram.R_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.ExtraFive.coordinate_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.OrbitChecks.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.middle_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.PaperChecks.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.round_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.round_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.edge_list_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.local_of_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.four_of_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.five_of_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.fifteen_of_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.four_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.five_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.conway_sloane_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.conway_sloane_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.face_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.local_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.geometry15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.through_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Chamber.J_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Four.all_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Four.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Faces.Atlas.Represents.rawProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Faces.Atlas.Represents.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Cone.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Cone.motion_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Cone.Motion.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Inverse.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Inverse.terminal_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Inverse.terminal_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Panel.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Panel.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Draft.mono_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Five.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.five_scalars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.five_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Beta.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.hasShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.Large.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Draft.BigMono.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.paper_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.through_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.conway_sloane_four_to_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.all_budgets_four_to_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.of_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Draft.Triangle14.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.Large.side_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Quad.Large.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.of_low_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.of_remaining_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Mixed.tetra_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.CubicTri.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.through_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.conway_sloane_four_to_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.all_budgets_four_to_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.CubicTri.triangle14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.perm_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.generator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.no_regular_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.Row.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.weighted_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.avg_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.checked_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.eval_lowerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.eval_upperTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.Fifteen.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwaySloane.Dim.OrbitPoly.test_13_3_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_13_3_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_13_4_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_13_4_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_14_3_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_14_3_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_14_3_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_14_4_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_14_4_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_3_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_3_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_3_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_4_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_4_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_4_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_5_0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.OrbitPoly.test_15_5_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.thirteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.through_fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.conway_sloane_four_to_fourteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.Fifteen.targets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.Fifteen.margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.Fifteen.complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.fifteen_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.gap_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.through_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.conway_sloane_four_to_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.all_budgets_four_to_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.limit_four_to_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.codebooks_four_to_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.assignments_four_to_fifteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+'ConwaySloane.Dim.complete_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_13_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_14_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_3_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_1._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_4_2._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_0._native.native_decide.ax_1_1✝,
+ ConwaySloane.Dim.OrbitPoly.test_15_5_1._native.native_decide.ax_1_1✝]
+Checked 12503 imported declarations, including 8450 theorem declarations (including generated ones), across 521 modules.
+12453 declarations use only standard Lean axioms. 50 declarations depend on one or more of the 17 checked native computations. No other axioms were found.
