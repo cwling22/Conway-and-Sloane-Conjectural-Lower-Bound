@@ -2,9 +2,9 @@
 
 **Chih Wei Ling** · Working draft of 17 December 2026
 
-[Compare the three proofs](../README.md)
+[**Read the manuscript (PDF, 32 pages)**](ConwaySloaneLB_n%3D3_3rdproof.pdf) · [Compare the three proofs](../README.md)
 
-We prove the strongest lower bound of the three manuscripts. For every budget of $N\ge1$ reproduction points and a uniform point in the unit cube, **Theorem 1.1** gives
+We prove the strongest lower bound of the three manuscripts. For a uniform point in the unit cube and any budget of $N\ge1$ reproduction points, **Theorem 1.1** gives
 
 $$
 N^{2/3}D_N\ \ge\ q_3\ >\ 0.233745491716\ >\ C_3.
@@ -33,12 +33,49 @@ The proof pairs each Delaunay edge with its dual Voronoi facet. When we sum the 
 
 The disk argument alone proves the strict Conway–Sloane comparison. The second estimate uses an additional packing constraint on neighbors in a spherical shell. Section 7 studies a further restriction on tetrahedra sharing a face. Neither bound in the table requires that additional argument.
 
-## Verification and scope
+## Reproduce the calculations
 
-Section 6 proves the required inequality over a continuous family of tetrahedra by subdividing the parameter domain and bounding each expression with outward-rounded integer arithmetic. The argument allows arbitrarily small positive tetrahedral volumes. Section 8 describes the verification programs for the two estimates.
+[Download the verification programs and data](Conway-Sloane-n-3-Third-Verification.zip?raw=true)
 
-The separate Fourier formalization establishes the strict Conway–Sloane comparison for the uniform cube. The sharper numerical bounds above belong to the computer-assisted geometric proof.
+Section 8 lists the programs used in the paper. Extract the ZIP and run the following commands from the directory containing `verify.py`. Use Python 3, Node.js and a C++20 compiler supporting signed 128-bit integers. Keep assertions enabled. The programs use only the standard libraries and run independently of Lean.
 
-*The edited manuscript will be added to this folder.*
+| Command | Calculation | Strict lower bound for $q_3$ |
+| --- | --- | ---: |
+| `python3 -B verify.py --disk-only` | Manuscript, disk estimate | $0.233742353538$ |
+| `python3 -B verify.py` | Manuscript, full calculation including the annulus estimate | $0.233745491716$ |
+| `python3 -B verify_strengthened.py` | Additional disk calculation from the Lean project | $0.233745504293$ |
+
+Each command regenerates the tables and checks the six-dimensional subdivision from its initial box. The two manuscript calculations visit 31,243,409 nodes each. The stronger disk calculation visits 38,901,361. The full manuscript command also checks the arithmetic for Section 7. The local annulus inequality used in Lemma 5.4 is a cited geometric input.
+
+## A stronger disk estimate in Lean 4
+
+[Lean 4 project](Conway-Sloane-n-3-Third-Lean4.zip?raw=true) · [Core axiom audit](AXIOMS.txt) · [Numerical audit](NATIVE-AXIOMS.txt)
+
+Increasing the fixed term in (5.16) from $0.001662$ to $0.0017066$ while retaining the multiplier $0.01084$ gives
+
+$$
+q_3 > 0.233745504293.
+$$
+
+This disk estimate exceeds both explicit bounds in Theorem 6.1 without using the local annulus inequality. The third command above checks its arithmetic. The first two commands retain the constants printed in the manuscript.
+
+In `optional-native/ReplayFull.lean`, the declarations `theorem_1_1_native` and `theorem_6_1_native` give the manuscript’s main conclusions. The declaration `all_quantizers` gives the stronger result for every positive budget, arbitrary periods, stationary simple processes and deterministic lower cube means under the density assumptions of Theorem 1.1.
+
+The core project proves the mathematical implications of the finite checks. The final application uses 33 computations by `native_decide`, one for the table and 32 for groups of subtrees. These computations also rely on the Lean compiler and runtime. Reproduction instructions are in the Lean archive.
+
+The formalization proves Proposition 4.1 for cubic tori, which suffice for the unrestricted coefficient. The separate shared-face result in Proposition 7.1 falls outside this formalization. Independent human review is pending.
+
+<details>
+<summary>Edition and file checksums</summary>
+
+The Lean project records the checksum of an earlier typesetting of the 17 December draft. The posted PDF removes a duplicated disclosure on page 32. The mathematical text, theorem numbers and references are unchanged. The verification ZIP preserves the manuscript’s programs and adds a driver and reference log for the stronger disk calculation.
+
+| File | SHA-256 |
+| --- | --- |
+| Manuscript | `3232c7ed13bfec8a7fa1662665bd0f88e791b6ec88550c1313d1edc8d456465e` |
+| Verification programs | `79fcfd72f11c80616a1e280149d362d5313e8731a9733c325393afcedf40063b` |
+| Lean project | `b08d6a56ba6a1e83ae1b822b37134818dfc4fd9ae60d612186d98099f321feb5` |
+
+</details>
 
 [Proof 1 · Local geometry](../Proof%201/README.md) · [Proof 2 · Weighted Fourier bounds](../Proof%202/README.md)

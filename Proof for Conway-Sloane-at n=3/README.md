@@ -2,7 +2,7 @@
 
 **Chih Wei Ling** · Working draft of 17 December 2026
 
-[Read the analytical proof (PDF, 15 pages)](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf) · [Read the Fourier proof (PDF, 24 pages)](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf)
+[Read the analytical proof (PDF, 15 pages)](Proof%201/ConwaySloaneLB_n%3D3_1stproof.pdf) · [Read the Fourier proof (PDF, 24 pages)](Proof%202/ConwaySloaneLB_n%3D3_2ndproof.pdf) · [Read the facets and angles proof (PDF, 32 pages)](Proof%203/ConwaySloaneLB_n%3D3_3rdproof.pdf)
 
 We prove that the optimal fixed-rate quantization coefficient in three dimensions is **strictly greater than the regular-tetrahedron value proposed by Conway and Sloane**. The gap holds for arbitrarily large codebooks, with no restriction on the shapes or volumes of the cells.
 
@@ -46,10 +46,10 @@ Proofs 1 and 3 share a signed divergence identity. They use the angle obstructio
 
 ## What remains open
 
-The body-centered cubic lattice gives an upper bound. Together with Proof 3 this leaves
+The [Lean formalization of Proof 3](Proof%203/README.md#a-stronger-disk-estimate-in-lean-4) strengthens the disk estimate beyond the manuscript’s two bounds. Together with the upper bound from the body-centered cubic lattice, it gives
 
 $$
-0.233745491716 < q_3 \le \frac{19}{64\sqrt[3]{2}}
+0.233745504293 < q_3 \le \frac{19}{64\sqrt[3]{2}}
 =0.2356298436\ldots .
 $$
 
