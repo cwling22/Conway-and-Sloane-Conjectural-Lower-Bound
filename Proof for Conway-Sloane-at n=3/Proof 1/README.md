@@ -10,11 +10,9 @@ We prove that the optimal three-dimensional quantization coefficient exceeds the
 
 For a uniform point in the unit cube, let $D_N$ be the infimum of the total mean squared error over codebooks of at most $N$ reproduction points in $\mathbb R^3$. For every integer $N\ge 1$,
 
-$$
-N^{2/3}D_N \ \ge\ \lim_{m\to\infty}m^{2/3}D_m
-= q_3 = \inf_{m\ge 1} m^{2/3}D_m
-> C_3+10^{-100}.
-$$
+```math
+N^{2/3}D_N \geq \lim_{m\to\infty} m^{2/3}D_m = q_3 = \inf_{m\geq 1} m^{2/3}D_m > C_3+10^{-100}.
+```
 
 Here $\Omega=3\arccos(1/3)-\pi$ and $C_3=\tfrac{43}{120}(3\Omega/\pi)^{2/3}$. These are total-error units. The per-coordinate bound is $G_3>C_3/3+10^{-100}/3$.
 

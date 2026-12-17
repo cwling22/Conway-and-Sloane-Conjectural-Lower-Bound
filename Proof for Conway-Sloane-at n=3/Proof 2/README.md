@@ -16,11 +16,11 @@ Start at a site and follow a ray until it leaves the Voronoi cell. Which neighbo
 
 Write $\ell(u)$ for the distance to the boundary in direction $u$ from a site $a$ with cell $V_a$. Polar integration gives two different moments of the same function,
 
-$
+```math
 \operatorname{vol}(V_a)=\frac13\int_{S^2}\ell(u)^3\,du,
 \qquad
 \int_{V_a}\lVert x-a\rVert^2\,dx=\frac15\int_{S^2}\ell(u)^5\,du,
-$
+```
 
 where $du$ is ordinary surface area. The proof uses the volume constraint to bound the error by a sum over pairs of sites.
 
