@@ -46,7 +46,9 @@ The manuscripts measure total squared error per vector. In the notation above, t
 
 All four main results have been formalized in **Lean 4**. The [stronger disk estimate in Proof 3](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/blob/main/Proof%20for%20Conway-Sloane-at%20n%3D3/Proof%203%20-%20Voronoi%20facets%20and%20dihedral%20angles%20in%20three-dimensional%20quantization/README.md#a-stronger-disk-estimate-in-lean-4) gives $q_3 > 0.233745504293$. In dimension 15, we obtain the sharper bound $G_{15} > (1 + 1.5 \times 10^{-9})C_{15}$.
 
-The numerical checks for Proof 3 and dimensions 13–15 use `native_decide` and also rely on the Lean compiler and runtime. Independent human review is pending. Our goal is to settle the conjecture in all dimensions.
+The numerical checks for Proof 3 and dimensions 13–15 use `native_decide` and also rely on the Lean compiler and runtime. Independent human review is pending.
+
+Our goal is to settle the Conway–Sloane conjecture in all dimensions and to share the key insights behind our proofs with the mathematical community through clear, rigorous talks and manuscripts.
 
 ## Reference
 
