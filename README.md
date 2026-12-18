@@ -33,7 +33,7 @@ Conway and Sloane imagined filling space with congruent regular simplices whose 
 
 ## Our results in dimensions 3 through 15
 
-We prove the **strict Conway–Sloane inequality** $G_n > C_n$ for every $3 \le n \le 15$. The bounds hold for arbitrary finite codebooks, even when cells differ in shape and volume. The [three proofs in dimension 3](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/tree/main/Proof%20for%20Conway-Sloane-at%20n%3D3) use different methods. The fourth paper treats dimensions 4 through 15.
+We prove the **strict Conway–Sloane inequality** $G_n > C_n$ for every $3 \le n \le 15$. The bounds hold for arbitrary finite codebooks, even when cells differ in shape and volume. The [three proofs in dimension 3](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/tree/main/Proof%20for%20Conway-Sloane-at%20n%3D3) use different methods. The [fourth paper](https://github.com/cwling22/Conway-and-Sloane-Conjectural-Lower-Bound/tree/main/Proof%20of%20the%20Conway%E2%80%93Sloane%20lower%20bound%20in%20dimensions%20four%20through%20fifteen) treats dimensions 4 through 15.
 
 The manuscripts measure total squared error per vector. In the notation above, the corresponding coefficient is $q_n = nG_n$ and the benchmark is $nC_n$. In dimension 3, $3C_3 = 0.2336249541074657\ldots$.
 
