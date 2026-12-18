@@ -1,4 +1,4 @@
-# Conway and Sloane’s Conjectural Lower Bound for Vector Quantization
+# The Conway–Sloane Conjectural Lower Bound for Vector Quantization
 
 **Chih Wei Ling** · Working draft of 17 December 2026
 
